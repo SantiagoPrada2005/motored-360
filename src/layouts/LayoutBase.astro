@@ -1,0 +1,48 @@
+---
+import '@/styles/global.css';
+import Navbar from '@/components/ui/Navbar.astro';
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const {
+  title = 'MOTORED 360 · Plataforma Interoperable',
+  description = 'Plataforma orientada a servicios (REST y SOAP) para la gestión comercial y posventa de motocicletas.',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="es" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-surface-canvas font-sans text-text-primary antialiased">
+    <a
+      href="#contenido-principal"
+      class="visually-hidden rounded-[var(--radius-control)] bg-brand-primary px-4 py-2 text-sm font-semibold text-text-inverted focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-50"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <Navbar currentPath={currentPath} />
+
+    <main id="contenido-principal" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-border-subtle bg-surface-canvas">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>MOTORED 360 · Proyecto Integrador Servicios Web (INTEP · Semestre 6)</p>
+        <p class="font-mono">Astro 7 · React 19 · Cloudflare Workers · D1 · Drizzle · Zod v4</p>
+      </div>
+    </footer>
+  </body>
+</html>

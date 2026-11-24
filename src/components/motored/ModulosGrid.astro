@@ -1,0 +1,92 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Badge from '@/components/ui/Badge.astro';
+
+interface Modulo {
+  numero: string;
+  nombre: string;
+  protocolo: 'REST' | 'SOAP' | 'TRANSVERSAL';
+  ruta: string;
+  descripcion: string;
+  requisito: string;
+}
+
+const modulos: Modulo[] = [
+  {
+    numero: '01',
+    nombre: 'Gestión de Motocicletas',
+    protocolo: 'REST',
+    ruta: '/api/rest/motocicletas',
+    descripcion: 'Catálogo, marcas, cilindraje, año, precio, disponibilidad y control de existencias.',
+    requisito: 'CRUD obligatorio · RF01 / RF03',
+  },
+  {
+    numero: '02',
+    nombre: 'Gestión de Clientes',
+    protocolo: 'REST',
+    ruta: '/api/rest/clientes',
+    descripcion: 'Registro de compradores, identificación, contacto e historial de adquisiciones.',
+    requisito: 'CRUD obligatorio · RF02',
+  },
+  {
+    numero: '03',
+    nombre: 'Gestión de Ventas',
+    protocolo: 'SOAP',
+    ruta: '/api/soap/ventas?wsdl',
+    descripcion: 'Registro de ventas validando cliente y existencias con descuento automático en inventario.',
+    requisito: 'Integración SOA · RF04–RF06',
+  },
+  {
+    numero: '04',
+    nombre: 'Mantenimiento y Posventa',
+    protocolo: 'SOAP',
+    ruta: '/api/soap/mantenimiento?wsdl',
+    descripcion: 'Citas de taller, servicios realizados, observaciones técnicas e historial por unidad.',
+    requisito: 'Integración SOA · RF07 / RF08',
+  },
+  {
+    numero: '05',
+    nombre: 'Seguridad y Administración',
+    protocolo: 'TRANSVERSAL',
+    ruta: '/api/rest/auth',
+    descripcion: 'Autenticación JWT / Better Auth, roles (Administrador, Vendedor, Técnico) y auditoría.',
+    requisito: 'Seguridad RA3 · RF09 / RF10',
+  },
+];
+
+const badgeVariant = (p: Modulo['protocolo']) =>
+  p === 'REST' ? 'rest' : p === 'SOAP' ? 'soap' : 'security';
+---
+
+<section id="modulos" aria-labelledby="modulos-titulo" class="flex flex-col gap-5 border-t border-border-subtle py-10">
+  <div class="flex flex-col gap-1">
+    <h2 id="modulos-titulo" class="text-xl font-semibold tracking-tight text-text-primary">
+      Módulos Funcionales de la Plataforma
+    </h2>
+    <p class="text-sm text-text-secondary">
+      Distribución híbrida REST + SOAP con capa de integración y seguridad transversal.
+    </p>
+  </div>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      modulos.map((m) => (
+        <Card class="flex flex-col justify-between gap-4">
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-text-secondary">MÓDULO {m.numero}</span>
+              <Badge variant={badgeVariant(m.protocolo)}>{m.protocolo}</Badge>
+            </div>
+            <h3 class="text-base font-semibold text-text-primary">{m.nombre}</h3>
+            <p class="text-sm leading-relaxed text-text-secondary">{m.descripcion}</p>
+          </div>
+
+          <div class="flex flex-col gap-1 border-t border-border-subtle pt-3">
+            <code class="truncate font-mono text-xs text-text-primary">{m.ruta}</code>
+            <span class="text-xs text-text-muted">{m.requisito}</span>
+          </div>
+        </Card>
+      ))
+    }
+  </div>
+</section>

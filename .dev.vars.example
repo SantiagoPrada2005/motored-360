@@ -1,0 +1,6 @@
+# Variables locales de desarrollo para Wrangler / Cloudflare Workers
+# Copia este archivo como `.dev.vars` y asigna valores seguros.
+
+BETTER_AUTH_SECRET="reemplazar-por-secreto-aleatorio-de-32-caracteres"
+BETTER_AUTH_URL="http://localhost:4321"
+JWT_SECRET="reemplazar-por-secreto-jwt-de-32-caracteres"

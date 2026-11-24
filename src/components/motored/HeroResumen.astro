@@ -1,0 +1,53 @@
+---
+import Card from '@/components/ui/Card.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+---
+
+<section aria-labelledby="hero-titulo" class="flex flex-col gap-6 pb-10">
+  <div class="flex flex-wrap items-center gap-2">
+    <Badge variant="rest">REST · JSON</Badge>
+    <Badge variant="soap">SOAP · XML + WSDL</Badge>
+    <Badge variant="security">JWT + RBAC (RA3)</Badge>
+  </div>
+
+  <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+    <div class="flex flex-col gap-4">
+      <h1 id="hero-titulo" class="text-[clamp(1.75rem,1.25rem+2vw,2.75rem)] leading-tight font-semibold tracking-tight text-text-primary">
+        MOTORED 360: Plataforma interoperable comercial y posventa
+      </h1>
+      <p class="max-w-2xl text-base leading-relaxed text-text-secondary">
+        Base operativa desplegada en el edge con el stack de FlotaX para integrar inventario,
+        clientes, ventas, mantenimiento y seguridad mediante estándares RESTful y SOAP.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <Button href="#explorador" variant="primary">Probar Demo SOA</Button>
+        <Button href="/api/rest/health" variant="outline">Verificar Endpoint REST</Button>
+      </div>
+    </div>
+
+    <Card as="aside" class="flex flex-col gap-3">
+      <p class="font-mono text-xs uppercase tracking-wider text-text-secondary">
+        Estado de Arquitectura Base
+      </p>
+      <dl class="grid grid-cols-2 gap-3 text-sm">
+        <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3">
+          <dt class="text-xs text-text-secondary">Runtime</dt>
+          <dd class="mt-0.5 font-mono font-semibold text-text-primary">Cloudflare Edge</dd>
+        </div>
+        <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3">
+          <dt class="text-xs text-text-secondary">Persistencia</dt>
+          <dd class="mt-0.5 font-mono font-semibold text-text-primary">D1 + Drizzle</dd>
+        </div>
+        <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3">
+          <dt class="text-xs text-text-secondary">Módulos</dt>
+          <dd class="mt-0.5 font-mono font-semibold text-text-primary">5 Obligatorios</dd>
+        </div>
+        <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3">
+          <dt class="text-xs text-text-secondary">Validación</dt>
+          <dd class="mt-0.5 font-mono font-semibold text-text-primary">Zod v4 Strict</dd>
+        </div>
+      </dl>
+    </Card>
+  </div>
+</section>

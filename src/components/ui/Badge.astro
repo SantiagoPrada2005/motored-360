@@ -1,0 +1,25 @@
+---
+interface Props {
+  variant?: 'neutral' | 'rest' | 'soap' | 'security' | undefined;
+  class?: string | undefined;
+}
+
+const { variant = 'neutral', class: className } = Astro.props;
+
+const variantClasses: Record<'neutral' | 'rest' | 'soap' | 'security', string> = {
+  neutral: 'bg-surface-elevated text-text-secondary border-border-subtle',
+  rest: 'bg-status-success/15 text-status-success border-status-success/30',
+  soap: 'bg-brand-accent/15 text-brand-accent border-brand-accent/35',
+  security: 'bg-status-warning/15 text-status-warning border-status-warning/35',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide',
+    variantClasses[variant],
+    className,
+  ]}
+>
+  <slot />
+</span>

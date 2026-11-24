@@ -1,0 +1,12 @@
+---
+import LayoutBase from '@/layouts/LayoutBase.astro';
+import HeroResumen from '@/components/motored/HeroResumen.astro';
+import ModulosGrid from '@/components/motored/ModulosGrid.astro';
+import DemoExplorerIsland from '@/components/motored/DemoExplorerIsland';
+---
+
+<LayoutBase title="MOTORED 360 · Plataforma Interoperable">
+  <HeroResumen />
+  <ModulosGrid />
+  <DemoExplorerIsland client:load />
+</LayoutBase>

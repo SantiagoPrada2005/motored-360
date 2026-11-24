@@ -1,0 +1,65 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navItems: NavItem[] = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Módulos SOA', href: '/#modulos' },
+  { label: 'Explorador API', href: '/#explorador' },
+  { label: 'Salud REST', href: '/api/rest/health' },
+];
+---
+
+<header class="sticky top-0 z-30 border-b border-border-subtle bg-surface-canvas/90 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center gap-3 font-semibold tracking-tight text-text-primary"
+    >
+      <span
+        class="grid size-9 place-items-center rounded-[var(--radius-control)] border border-border-strong bg-surface-card font-mono text-xs font-bold text-text-primary"
+        aria-hidden="true"
+      >
+        M360
+      </span>
+      <span class="flex flex-col leading-tight">
+        <span class="text-sm font-semibold">MOTORED 360</span>
+        <span class="text-xs font-normal text-text-secondary">Servicios Web · INTEP</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal" class="flex flex-wrap items-center gap-1">
+      <ul class="flex flex-wrap items-center gap-1">
+        {
+          navItems.map((item) => {
+            const isCurrent = item.href === '/' && currentPath === '/';
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  class:list={[
+                    'inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-sm font-medium transition-colors duration-150',
+                    isCurrent
+                      ? 'border border-border-strong bg-surface-card text-text-primary'
+                      : 'text-text-secondary hover:bg-surface-card/70 hover:text-text-primary',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

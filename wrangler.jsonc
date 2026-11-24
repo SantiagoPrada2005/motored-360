@@ -1,0 +1,39 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "motored-360",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-09-30",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "motored360-db",
+			"database_id": "b1753be0-61c0-40c3-9241-b0d2ad62c993",
+			"migrations_dir": "drizzle/migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "41fee2e840914971892b8fb650e3a15e"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "BUCKET_MULTIMEDIA",
+			"bucket_name": "motored360-multimedia"
+		}
+	],
+	"vars": {
+		"APP_ENV": "development",
+		"BETTER_AUTH_URL": "http://localhost:4321"
+	},
+	"observability": {
+		"logs": {
+			"invocation_logs": true,
+			"enabled": true
+		}
+	}
+}

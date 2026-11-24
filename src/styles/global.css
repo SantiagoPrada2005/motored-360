@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Paleta canónica neutra (FlotaX base) + acento técnico */
+  --color-surface-canvas: #111827;
+  --color-surface-card: #1f2937;
+  --color-surface-elevated: #273244;
+  --color-border-subtle: rgba(156, 163, 175, 0.24);
+  --color-border-strong: rgba(156, 163, 175, 0.45);
+
+  --color-text-primary: #ededed;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+  --color-text-inverted: #111827;
+
+  --color-brand-primary: #ededed;
+  --color-brand-accent: #3b82f6;
+  --color-status-success: #10b981;
+  --color-status-warning: #f59e0b;
+
+  /* Tipografía y radios */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Ergonomía móvil universal: piso de 16px en inputs para evitar auto-zoom en iOS WebKit */
+@media screen and (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+input,
+textarea,
+select {
+  scroll-margin-block: 80px;
+}
+
+/* Indicador de foco accesible de alto contraste */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+/* Utilidad para lectores de pantalla */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

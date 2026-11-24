@@ -1,0 +1,47 @@
+---
+interface Props {
+  href?: string | undefined;
+  variant?: 'primary' | 'outline' | 'ghost' | undefined;
+  type?: 'button' | 'submit' | 'reset' | undefined;
+  class?: string | undefined;
+  ariaLabel?: string | undefined;
+}
+
+const {
+  href,
+  variant = 'primary',
+  type = 'button',
+  class: className,
+  ariaLabel,
+} = Astro.props;
+
+const baseClasses =
+  'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-[var(--radius-control)] px-4 py-2.5 text-sm font-medium transition-colors duration-150 cursor-pointer';
+
+const variantClasses: Record<'primary' | 'outline' | 'ghost', string> = {
+  primary: 'bg-brand-primary text-text-inverted hover:bg-brand-primary/90',
+  outline:
+    'border border-border-strong bg-surface-card text-text-primary hover:bg-surface-elevated',
+  ghost: 'text-text-secondary hover:bg-surface-card hover:text-text-primary',
+};
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      aria-label={ariaLabel}
+      class:list={[baseClasses, variantClasses[variant], className]}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      aria-label={ariaLabel}
+      class:list={[baseClasses, variantClasses[variant], className]}
+    >
+      <slot />
+    </button>
+  )
+}
