@@ -2,7 +2,7 @@
 
 Plataforma interoperable para la gestión comercial y posventa de motocicletas — Proyecto final integrador de Servicios Web (INTEP · Semestre 6).
 
-## Stack Tecnológico (basado en FlotaX)
+## Stack Tecnológico (Diseñado por Santiago Prada)
 
 | Capa | Tecnología |
 | :--- | :--- |
