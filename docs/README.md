@@ -23,6 +23,12 @@ Si acabas de unirte al repositorio, sigue este orden:
 
 ---
 
+## Backlog del proyecto
+
+El avance y las tareas pendientes por fase y módulo están en **[`TODO.md`](../TODO.md)**. Marca `[x]` al terminar y asígnate con `@usuario`.
+
+---
+
 ## Reglas de oro del equipo (resumen rápido)
 
 - **Usa siempre `pnpm`**: nunca ejecutes `npm install`, `yarn` ni `bun`.
