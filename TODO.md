@@ -45,14 +45,14 @@
 
 ## Fase 2 · Seguridad y administración (transversal) 🔒
 
-- [ ] Configurar Better Auth en `src/lib/auth/` (D1 + Drizzle adapter, plugin JWT/bearer)
-- [ ] Montar handler `src/pages/api/auth/[...all].ts`
-- [ ] Middleware (`src/middleware.ts`): resolver sesión/JWT y exponer `locals.usuario`
-- [ ] `src/lib/security/rbac.ts`: matriz rol → permisos y guardas `requerirRol()` reutilizables en REST y SOAP
-- [ ] CRUD de usuarios (solo `administrador`) → `/api/rest/usuarios`
-- [ ] Endpoint `/api/rest/auth` (login → token Bearer) para el cliente externo
-- [ ] Matriz de roles → `07_SEGURIDAD/autorizacion/`
-- [ ] Matriz de riesgos → `07_SEGURIDAD/matriz_riesgos.xlsx`
+- [x] Configurar Better Auth en `src/lib/auth/` (D1 + Drizzle adapter, plugin JWT/bearer)
+- [x] Montar handler `src/pages/api/auth/[...all].ts`
+- [x] Middleware (`src/middleware.ts`): resolver sesión/JWT y exponer `locals.usuario`
+- [x] `src/lib/security/rbac.ts`: matriz rol → permisos y guardas `requerirRol()` reutilizables en REST y SOAP
+- [x] CRUD de usuarios (solo `administrador`) → `/api/rest/usuarios`
+- [x] Endpoint `/api/rest/auth` (login → token Bearer) para el cliente externo
+- [x] Matriz de roles → `07_SEGURIDAD/autorizacion/`
+- [x] Matriz de riesgos → `07_SEGURIDAD/matriz_riesgos.md`
 
 ## Fase 3 · Servicios REST (JSON)
 

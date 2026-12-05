@@ -20,6 +20,11 @@ El sistema debe soportar autenticación mediante **JWT u OAuth2 / Better Auth** 
 - Si no hay credencial válida → responder `401 Unauthorized` (o `soap:Fault` con código `Client.Unauthorized`).
 - Si el rol no tiene permiso → responder `403 Forbidden` (o `soap:Fault` con código `Client.Forbidden`).
 
+### Implementación y entregables
+- Flujo de autenticación, JWT Bearer y bootstrap del administrador: [`07_SEGURIDAD/autenticacion/README.md`](./entregables/07_SEGURIDAD/autenticacion/README.md).
+- Matriz de roles y permisos: [`07_SEGURIDAD/autorizacion/matriz_roles.md`](./entregables/07_SEGURIDAD/autorizacion/matriz_roles.md).
+- Matriz de riesgos RA3: [`07_SEGURIDAD/matriz_riesgos.md`](./entregables/07_SEGURIDAD/matriz_riesgos.md).
+
 ---
 
 ## 2. Prevención de vulnerabilidades (Matriz RA3)

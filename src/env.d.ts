@@ -3,10 +3,8 @@
 
 declare namespace App {
   interface Locals {
-    /** Identificador del usuario autenticado (se completará con Better Auth / JWT) */
-    userId?: string | null;
-    /** Rol activo del usuario (administrador, vendedor, tecnico) */
-    userRole?: string | null;
+    /** Usuario autenticado resuelto desde la cookie de sesión o un JWT Bearer. */
+    usuario: import('./lib/auth/session').UsuarioSesion | null;
   }
 }
 
