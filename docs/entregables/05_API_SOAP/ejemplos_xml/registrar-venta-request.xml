@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="REEMPLAZAR_POR_NAMESPACE_DEL_WSDL">
+  <soap:Body>
+    <m:RegistrarVenta>
+      <m:clienteId>ID_CLIENTE</m:clienteId>
+      <m:detalles>
+        <m:item>
+          <m:motocicletaId>ID_MOTO</m:motocicletaId>
+          <m:cantidad>1</m:cantidad>
+        </m:item>
+      </m:detalles>
+    </m:RegistrarVenta>
+  </soap:Body>
+</soap:Envelope>
