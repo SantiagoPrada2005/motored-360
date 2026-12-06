@@ -23,6 +23,8 @@
     "better-auth": "^1.7.21",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
+    "fast-xml-parser": "^5.12.1",
+    "fast-xml-validator": "^1.4.4",
     "lucide-react": "^1.49.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

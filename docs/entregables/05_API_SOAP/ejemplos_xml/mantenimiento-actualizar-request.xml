@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:m="http://motored360.local/soap/mantenimiento">
+  <soap:Body>
+    <m:ActualizarEstado>
+      <m:tipo>mantenimiento</m:tipo>
+      <m:id>mant-001</m:id>
+      <m:estado>finalizada</m:estado>
+    </m:ActualizarEstado>
+  </soap:Body>
+</soap:Envelope>

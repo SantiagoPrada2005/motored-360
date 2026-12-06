@@ -73,21 +73,21 @@
 
 ## Fase 4 · Servicios SOAP (XML + WSDL)
 
-- [ ] `src/lib/soap/`: parser de `soap:Envelope`, serializador de respuesta y `soap:Fault`
-- [ ] Autenticación en SOAP (header `Authorization: Bearer` o `wsse:Security`) usando la misma guarda RBAC
+- [x] `src/lib/soap/`: parser de `soap:Envelope`, serializador de respuesta y `soap:Fault`
+- [x] Autenticación en SOAP (header `Authorization: Bearer`) usando la misma guarda RBAC
 
 ### Ventas — `/api/soap/ventas`
-- [ ] Contrato `ventas.wsdl` servido en `GET ?wsdl`
-- [ ] Operaciones: `RegistrarVenta`, `ConsultarVenta`, `ListarVentasPorCliente`, `AnularVenta`
-- [ ] Reglas: validar cliente + existencias, descontar inventario en **transacción/batch D1**
-- [ ] Roles: `vendedor`, `administrador`
+- [x] Contrato `ventas.wsdl` servido en `GET ?wsdl`
+- [x] Operaciones: `RegistrarVenta`, `ConsultarVenta`, `ListarVentasPorCliente`, `AnularVenta`
+- [x] Reglas: validar cliente + existencias, descontar inventario en **transacción/batch D1**
+- [x] Roles: `vendedor`, `administrador`
 
 ### Mantenimiento y posventa — `/api/soap/mantenimiento`
-- [ ] Contrato `mantenimiento.wsdl` servido en `GET ?wsdl`
-- [ ] Operaciones: `AgendarCita`, `RegistrarServicio`, `ActualizarEstado`, `ConsultarHistorial`
-- [ ] Roles: `tecnico`, `administrador`
+- [x] Contrato `mantenimiento.wsdl` servido en `GET ?wsdl`
+- [x] Operaciones: `AgendarCita`, `RegistrarServicio`, `ActualizarEstado`, `ConsultarHistorial`
+- [x] Roles: `tecnico`, `administrador`
 
-- [ ] WSDL + ejemplos de request/response → `05_API_SOAP/servicio.wsdl`, `ejemplos_xml/`, `README.md`
+- [x] WSDL + ejemplos de request/response → `05_API_SOAP/ventas.wsdl`, `05_API_SOAP/mantenimiento.wsdl`, `ejemplos_xml/`, `README.md`
 
 ## Fase 5 · Integración (patrones)
 

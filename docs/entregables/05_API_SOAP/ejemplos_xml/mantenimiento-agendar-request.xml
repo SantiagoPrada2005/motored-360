@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:m="http://motored360.local/soap/mantenimiento">
+  <soap:Body>
+    <m:AgendarCita>
+      <m:clienteId>cli-001</m:clienteId>
+      <m:motocicletaId>moto-001</m:motocicletaId>
+      <m:fechaProgramada>2026-12-10T09:00:00-05:00</m:fechaProgramada>
+      <m:observaciones>Primer mantenimiento de 1.000 km.</m:observaciones>
+    </m:AgendarCita>
+  </soap:Body>
+</soap:Envelope>
