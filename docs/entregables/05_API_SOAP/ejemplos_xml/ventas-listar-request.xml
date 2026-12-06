@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
-               xmlns:m="http://motored360.local/soap/ventas">
-  <soap:Body>
-    <m:ListarVentasPorCliente>
-      <m:clienteId>cli-001</m:clienteId>
-    </m:ListarVentasPorCliente>
-  </soap:Body>
-</soap:Envelope>
