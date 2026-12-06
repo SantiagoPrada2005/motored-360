@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:m="http://motored360.local/soap/mantenimiento">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>No tienes permisos para realizar esta operación.</faultstring>
+      <detail>
+        <m:error>
+          <m:codigo>SIN_PERMISO</m:codigo>
+          <m:estadoHttp>403</m:estadoHttp>
+        </m:error>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>

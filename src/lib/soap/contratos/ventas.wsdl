@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+  name="VentasService"
+  targetNamespace="http://motored360.local/soap/ventas"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:tns="http://motored360.local/soap/ventas">
+
+  <types>
+    <xs:schema targetNamespace="http://motored360.local/soap/ventas" elementFormDefault="qualified">
+
+      <xs:complexType name="MotocicletaResumen">
+        <xs:sequence>
+          <xs:element name="id" type="xs:string"/>
+          <xs:element name="marca" type="xs:string"/>
+          <xs:element name="modelo" type="xs:string"/>
+          <xs:element name="anio" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:complexType name="DetalleVenta">
+        <xs:sequence>
+          <xs:element name="id" type="xs:string"/>
+          <xs:element name="motocicletaId" type="xs:string"/>
+          <xs:element name="cantidad" type="xs:int"/>
+          <xs:element name="precioUnitario" type="xs:decimal"/>
+          <xs:element name="subtotal" type="xs:decimal"/>
+          <xs:element name="motocicleta" type="tns:MotocicletaResumen" minOccurs="0"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:complexType name="Venta">
+        <xs:sequence>
+          <xs:element name="id" type="xs:string"/>
+          <xs:element name="clienteId" type="xs:string"/>
+          <xs:element name="vendedorId" type="xs:string"/>
+          <xs:element name="fecha" type="xs:dateTime"/>
+          <xs:element name="estado" type="xs:string"/>
+          <xs:element name="total" type="xs:decimal"/>
+          <xs:element name="detalles">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="detalle" type="tns:DetalleVenta" maxOccurs="unbounded"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:complexType name="ResumenVenta">
+        <xs:sequence>
+          <xs:element name="id" type="xs:string"/>
+          <xs:element name="fecha" type="xs:dateTime"/>
+          <xs:element name="estado" type="xs:string"/>
+          <xs:element name="total" type="xs:decimal"/>
+          <xs:element name="numeroItems" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:complexType name="ItemVentaEntrada">
+        <xs:sequence>
+          <xs:element name="motocicletaId" type="xs:string"/>
+          <xs:element name="cantidad" type="xs:int"/>
+        </xs:sequence>
+      </xs:complexType>
+
+      <xs:element name="RegistrarVenta">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="clienteId" type="xs:string"/>
+            <xs:element name="detalles">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="item" type="tns:ItemVentaEntrada" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="RegistrarVentaResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="venta" type="tns:Venta"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="ConsultarVenta">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="ConsultarVentaResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="venta" type="tns:Venta"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="ListarVentasPorCliente">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="clienteId" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="ListarVentasPorClienteResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="clienteId" type="xs:string"/>
+            <xs:element name="ventas">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="item" type="tns:ResumenVenta" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="AnularVenta">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="id" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="AnularVentaResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="venta" type="tns:Venta"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+      <xs:element name="error">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="codigo" type="xs:string"/>
+            <xs:element name="estadoHttp" type="xs:int"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+
+    </xs:schema>
+  </types>
+
+  <message name="RegistrarVentaRequest">
+    <part name="parametros" element="tns:RegistrarVenta"/>
+  </message>
+  <message name="RegistrarVentaResponse">
+    <part name="parametros" element="tns:RegistrarVentaResponse"/>
+  </message>
+  <message name="ConsultarVentaRequest">
+    <part name="parametros" element="tns:ConsultarVenta"/>
+  </message>
+  <message name="ConsultarVentaResponse">
+    <part name="parametros" element="tns:ConsultarVentaResponse"/>
+  </message>
+  <message name="ListarVentasPorClienteRequest">
+    <part name="parametros" element="tns:ListarVentasPorCliente"/>
+  </message>
+  <message name="ListarVentasPorClienteResponse">
+    <part name="parametros" element="tns:ListarVentasPorClienteResponse"/>
+  </message>
+  <message name="AnularVentaRequest">
+    <part name="parametros" element="tns:AnularVenta"/>
+  </message>
+  <message name="AnularVentaResponse">
+    <part name="parametros" element="tns:AnularVentaResponse"/>
+  </message>
+  <message name="FaultVentas">
+    <part name="fault" element="tns:error"/>
+  </message>
+
+  <portType name="VentasPortType">
+    <operation name="RegistrarVenta">
+      <input message="tns:RegistrarVentaRequest"/>
+      <output message="tns:RegistrarVentaResponse"/>
+      <fault name="ErrorSoap" message="tns:FaultVentas"/>
+    </operation>
+    <operation name="ConsultarVenta">
+      <input message="tns:ConsultarVentaRequest"/>
+      <output message="tns:ConsultarVentaResponse"/>
+      <fault name="ErrorSoap" message="tns:FaultVentas"/>
+    </operation>
+    <operation name="ListarVentasPorCliente">
+      <input message="tns:ListarVentasPorClienteRequest"/>
+      <output message="tns:ListarVentasPorClienteResponse"/>
+      <fault name="ErrorSoap" message="tns:FaultVentas"/>
+    </operation>
+    <operation name="AnularVenta">
+      <input message="tns:AnularVentaRequest"/>
+      <output message="tns:AnularVentaResponse"/>
+      <fault name="ErrorSoap" message="tns:FaultVentas"/>
+    </operation>
+  </portType>
+
+  <binding name="VentasBinding" type="tns:VentasPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="RegistrarVenta">
+      <soap:operation soapAction="http://motored360.local/soap/ventas/RegistrarVenta"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="ErrorSoap"><soap:fault name="ErrorSoap" use="literal"/></fault>
+    </operation>
+    <operation name="ConsultarVenta">
+      <soap:operation soapAction="http://motored360.local/soap/ventas/ConsultarVenta"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="ErrorSoap"><soap:fault name="ErrorSoap" use="literal"/></fault>
+    </operation>
+    <operation name="ListarVentasPorCliente">
+      <soap:operation soapAction="http://motored360.local/soap/ventas/ListarVentasPorCliente"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="ErrorSoap"><soap:fault name="ErrorSoap" use="literal"/></fault>
+    </operation>
+    <operation name="AnularVenta">
+      <soap:operation soapAction="http://motored360.local/soap/ventas/AnularVenta"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="ErrorSoap"><soap:fault name="ErrorSoap" use="literal"/></fault>
+    </operation>
+  </binding>
+
+  <service name="VentasService">
+    <port name="VentasPort" binding="tns:VentasBinding">
+      <soap:address location="http://localhost:4321/api/soap/ventas"/>
+    </port>
+  </service>
+
+</definitions>

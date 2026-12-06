@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:m="http://motored360.local/soap/mantenimiento">
+  <soap:Body>
+    <m:ConsultarHistorialResponse>
+      <m:clienteId>cli-001</m:clienteId>
+      <m:citas>
+        <m:item>
+          <m:id>cita-001</m:id>
+          <m:clienteId>cli-001</m:clienteId>
+          <m:motocicletaId>moto-001</m:motocicletaId>
+          <m:tecnicoId>usr-tecnico-001</m:tecnicoId>
+          <m:fechaProgramada>2026-12-10T14:00:00.000Z</m:fechaProgramada>
+          <m:estado>finalizada</m:estado>
+          <m:observaciones>Primer mantenimiento de 1.000 km.</m:observaciones>
+          <m:creadoEn>2026-12-06T15:10:00.000Z</m:creadoEn>
+          <m:actualizadoEn>2026-12-10T20:40:00.000Z</m:actualizadoEn>
+          <m:motocicleta>
+            <m:id>moto-001</m:id>
+            <m:marca>Yamaha</m:marca>
+            <m:modelo>FZ 2.0</m:modelo>
+            <m:anio>2026</m:anio>
+          </m:motocicleta>
+        </m:item>
+      </m:citas>
+      <m:mantenimientos>
+        <m:item>
+          <m:id>mant-001</m:id>
+          <m:citaId>cita-001</m:citaId>
+          <m:motocicletaId>moto-001</m:motocicletaId>
+          <m:tecnicoId>usr-tecnico-001</m:tecnicoId>
+          <m:servicio>Cambio de aceite y revisión de frenos</m:servicio>
+          <m:fecha>2026-12-10T20:30:00.000Z</m:fecha>
+          <m:estado>finalizada</m:estado>
+          <m:observaciones>Se cambió el aceite 10W-40 y se ajustó la cadena.</m:observaciones>
+          <m:creadoEn>2026-12-10T20:35:00.000Z</m:creadoEn>
+          <m:actualizadoEn>2026-12-10T20:40:00.000Z</m:actualizadoEn>
+          <m:motocicleta>
+            <m:id>moto-001</m:id>
+            <m:marca>Yamaha</m:marca>
+            <m:modelo>FZ 2.0</m:modelo>
+            <m:anio>2026</m:anio>
+          </m:motocicleta>
+        </m:item>
+      </m:mantenimientos>
+    </m:ConsultarHistorialResponse>
+  </soap:Body>
+</soap:Envelope>
