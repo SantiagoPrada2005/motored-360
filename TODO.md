@@ -57,19 +57,19 @@
 ## Fase 3 · Servicios REST (JSON)
 
 ### Inventario — `/api/rest/motocicletas`
-- [ ] Esquemas Zod (crear / actualizar / filtros)
-- [ ] `src/lib/services/inventario.ts` (listar con filtros, obtener, crear, actualizar, eliminar, `descontarStock`)
-- [ ] Endpoints `GET`, `POST`, `GET /[id]`, `PUT/PATCH /[id]`, `DELETE /[id]` con códigos 200/201/400/401/403/404/409
-- [ ] Roles: lectura (todos), escritura (`administrador`)
+- [x] Esquemas Zod (crear / actualizar / filtros)
+- [x] `src/lib/services/inventario.ts` (listar con filtros, obtener, crear, actualizar, eliminar, `descontarStock`)
+- [x] Endpoints `GET`, `POST`, `GET /[id]`, `PUT/PATCH /[id]`, `DELETE /[id]` con códigos 200/201/400/401/403/404/409
+- [x] Roles: lectura (todos), escritura (`administrador`)
 - [ ] (Opcional) Imagen de moto en R2 (`BUCKET_MULTIMEDIA`)
 
 ### Clientes — `/api/rest/clientes`
-- [ ] Esquemas Zod (`z.email()`, identificación única)
-- [ ] `src/lib/services/clientes.ts` (CRUD + historial de compras)
-- [ ] Endpoints CRUD + `GET /[id]/compras`
-- [ ] Roles: `administrador`, `vendedor`
+- [x] Esquemas Zod (`z.email()`, identificación única)
+- [x] `src/lib/services/clientes.ts` (CRUD + historial de compras)
+- [x] Endpoints CRUD + `GET /[id]/compras`
+- [x] Roles: `administrador`, `vendedor`
 
-- [ ] Documentación REST (endpoints, ejemplos, códigos) → `04_API_REST/documentacion/` + `README.md`
+- [x] Documentación REST (endpoints, ejemplos, códigos) → `04_API_REST/documentacion/` + `README.md`
 
 ## Fase 4 · Servicios SOAP (XML + WSDL)
 
