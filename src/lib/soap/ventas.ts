@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import type { UsuarioSesion } from '@/lib/auth/session';
+import { fachadaVentas } from '@/lib/integration/fabrica';
 import { ErrorHttp } from '@/lib/security/errores';
 import {
   anularVenta,
   consultarVenta,
   listarVentasPorCliente,
-  registrarVenta,
   type DetalleVentaDetallado,
   type VentaDetallada,
   type VentaResumen,
@@ -122,10 +122,11 @@ type ManejadorVenta = (parametros: NodoXml, usuario: UsuarioSesion) => Promise<s
 const OPERACIONES: Record<string, ManejadorVenta> = {
   RegistrarVenta: async (parametros, usuario) => {
     const datos = registrarVentaSchema.parse(parametros);
-    const venta = await registrarVenta(
-      { clienteId: datos.clienteId, items: datos.detalles },
-      usuario.id,
-    );
+    const { venta } = await fachadaVentas.registrarVenta({
+      clienteId: datos.clienteId,
+      items: datos.detalles,
+      vendedorId: usuario.id,
+    });
 
     return `<m:RegistrarVentaResponse>${serializarVenta(venta)}</m:RegistrarVentaResponse>`;
   },
