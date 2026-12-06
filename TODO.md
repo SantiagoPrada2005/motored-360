@@ -57,37 +57,37 @@
 ## Fase 3 · Servicios REST (JSON)
 
 ### Inventario — `/api/rest/motocicletas`
-- [x] Esquemas Zod (crear / actualizar / filtros)
-- [x] `src/lib/services/inventario.ts` (listar con filtros, obtener, crear, actualizar, eliminar, `descontarStock`)
-- [x] Endpoints `GET`, `POST`, `GET /[id]`, `PUT/PATCH /[id]`, `DELETE /[id]` con códigos 200/201/400/401/403/404/409
-- [x] Roles: lectura (todos), escritura (`administrador`)
+- [ ] Esquemas Zod (crear / actualizar / filtros)
+- [ ] `src/lib/services/inventario.ts` (listar con filtros, obtener, crear, actualizar, eliminar, `descontarStock`)
+- [ ] Endpoints `GET`, `POST`, `GET /[id]`, `PUT/PATCH /[id]`, `DELETE /[id]` con códigos 200/201/400/401/403/404/409
+- [ ] Roles: lectura (todos), escritura (`administrador`)
 - [ ] (Opcional) Imagen de moto en R2 (`BUCKET_MULTIMEDIA`)
 
 ### Clientes — `/api/rest/clientes`
-- [x] Esquemas Zod (`z.email()`, identificación única)
-- [x] `src/lib/services/clientes.ts` (CRUD + historial de compras)
-- [x] Endpoints CRUD + `GET /[id]/compras`
-- [x] Roles: `administrador`, `vendedor`
+- [ ] Esquemas Zod (`z.email()`, identificación única)
+- [ ] `src/lib/services/clientes.ts` (CRUD + historial de compras)
+- [ ] Endpoints CRUD + `GET /[id]/compras`
+- [ ] Roles: `administrador`, `vendedor`
 
-- [x] Documentación REST (endpoints, ejemplos, códigos) → `04_API_REST/documentacion/` + `README.md`
+- [ ] Documentación REST (endpoints, ejemplos, códigos) → `04_API_REST/documentacion/` + `README.md`
 
 ## Fase 4 · Servicios SOAP (XML + WSDL)
 
-- [x] `src/lib/soap/`: parser de `soap:Envelope`, serializador de respuesta y `soap:Fault`
-- [x] Autenticación en SOAP (header `Authorization: Bearer`) usando la misma guarda RBAC
+- [ ] `src/lib/soap/`: parser de `soap:Envelope`, serializador de respuesta y `soap:Fault`
+- [ ] Autenticación en SOAP (header `Authorization: Bearer` o `wsse:Security`) usando la misma guarda RBAC
 
 ### Ventas — `/api/soap/ventas`
-- [x] Contrato `ventas.wsdl` servido en `GET ?wsdl`
-- [x] Operaciones: `RegistrarVenta`, `ConsultarVenta`, `ListarVentasPorCliente`, `AnularVenta`
-- [x] Reglas: validar cliente + existencias, descontar inventario en **transacción/batch D1**
-- [x] Roles: `vendedor`, `administrador`
+- [ ] Contrato `ventas.wsdl` servido en `GET ?wsdl`
+- [ ] Operaciones: `RegistrarVenta`, `ConsultarVenta`, `ListarVentasPorCliente`, `AnularVenta`
+- [ ] Reglas: validar cliente + existencias, descontar inventario en **transacción/batch D1**
+- [ ] Roles: `vendedor`, `administrador`
 
 ### Mantenimiento y posventa — `/api/soap/mantenimiento`
-- [x] Contrato `mantenimiento.wsdl` servido en `GET ?wsdl`
-- [x] Operaciones: `AgendarCita`, `RegistrarServicio`, `ActualizarEstado`, `ConsultarHistorial`
-- [x] Roles: `tecnico`, `administrador`
+- [ ] Contrato `mantenimiento.wsdl` servido en `GET ?wsdl`
+- [ ] Operaciones: `AgendarCita`, `RegistrarServicio`, `ActualizarEstado`, `ConsultarHistorial`
+- [ ] Roles: `tecnico`, `administrador`
 
-- [x] WSDL + ejemplos de request/response → `05_API_SOAP/ventas.wsdl`, `05_API_SOAP/mantenimiento.wsdl`, `ejemplos_xml/`, `README.md`
+- [ ] WSDL + ejemplos de request/response → `05_API_SOAP/servicio.wsdl`, `ejemplos_xml/`, `README.md`
 
 ## Fase 5 · Integración (patrones)
 
