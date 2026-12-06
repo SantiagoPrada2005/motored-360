@@ -1,0 +1,13 @@
+# Entorno virtual Python
+.venv/
+venv/
+ENV/
+
+# Caché de compilación y pruebas
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Variables locales con credenciales
+configuracion/.env
+.env

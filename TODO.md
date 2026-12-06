@@ -105,11 +105,11 @@
 
 ## Fase 7 · Cliente interoperable (otro lenguaje)
 
-- [ ] Elegir lenguaje (sugerido: Python con `requests` + `zeep`)
-- [ ] Login → token Bearer
-- [ ] Consumir REST (motocicletas, clientes)
-- [ ] Consumir SOAP (registrar venta, agendar cita) desde el WSDL
-- [ ] Código → `06_APLICACION_CLIENTE/codigo_fuente/`, configuración y `README.md`
+- [x] Elegir lenguaje (Python con `requests` + `zeep`)
+- [x] Login → token Bearer
+- [x] Consumir REST (motocicletas, clientes)
+- [x] Consumir SOAP (registrar venta, agendar cita) desde el WSDL
+- [x] Código → `06_APLICACION_CLIENTE/codigo_fuente/`, configuración y `README.md`
 
 ## Fase 8 · Pruebas y evidencias
 

@@ -1,0 +1,23 @@
+{
+  "descripcion": "Perfiles de prueba local definidos en 03_BASE_DATOS/datos_prueba.sql para demostrar control de acceso RBAC desde el cliente Python.",
+  "perfiles": [
+    {
+      "alias": "administrador",
+      "nombre": "Administrador MOTORED",
+      "email": "admin@motored360.local",
+      "permisosResumen": "Acceso completo: inventario REST (lectura/escritura), clientes REST, ventas SOAP y mantenimiento SOAP."
+    },
+    {
+      "alias": "vendedor",
+      "nombre": "Vendedor MOTORED",
+      "email": "vendedor@motored360.local",
+      "permisosResumen": "Inventario REST (solo lectura), clientes REST (CRUD + compras) y ventas SOAP."
+    },
+    {
+      "alias": "tecnico",
+      "nombre": "Técnico MOTORED",
+      "email": "tecnico@motored360.local",
+      "permisosResumen": "Inventario REST (solo lectura) y mantenimiento/posventa SOAP."
+    }
+  ]
+}
