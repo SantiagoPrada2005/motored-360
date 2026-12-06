@@ -1,5 +1,7 @@
 import { ErrorHttp } from '@/lib/security/errores';
-import { escaparXml, NS_SOAP } from './xml';
+import { escaparXml } from './xml';
+
+const NS_SOAP = 'http://schemas.xmlsoap.org/soap/envelope/';
 
 function codigoFault(estado: number): string {
   if (estado === 401) return 'Client.Unauthorized';
