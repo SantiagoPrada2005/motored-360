@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { ErrorHttp } from '@/lib/security/errores';
 import { requerirRol } from '@/lib/security/rbac';
-import { leerSolicitudSoap, respuestaSoap, respuestaSoapFault } from '@/lib/soap';
+import { leerCuerpoSoap, leerSolicitudSoap, respuestaSoap, respuestaSoapFault } from '@/lib/soap';
 
 const NAMESPACE = 'http://motored360.local/soap/ventas';
 
@@ -23,7 +23,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   try {
     requerirRol(locals.usuario, ['administrador', 'vendedor']);
 
-    const solicitud = leerSolicitudSoap(await request.text());
+    const solicitud = leerSolicitudSoap(await leerCuerpoSoap(request));
 
     if (solicitud.operacion !== 'Ping') {
       throw new ErrorHttp(400, `Operación no soportada: ${solicitud.operacion}`, 'OPERACION_INVALIDA');

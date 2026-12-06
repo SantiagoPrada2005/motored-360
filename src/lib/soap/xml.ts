@@ -82,3 +82,21 @@ export function respuestaSoap(cuerpoXml: string, namespace: string, estado = 200
     headers: { 'Content-Type': 'text/xml; charset=utf-8' },
   });
 }
+const TIPOS_SOAP = ['text/xml', 'application/soap+xml'];
+const MAX_CARACTERES_SOAP = 100_000;
+
+export async function leerCuerpoSoap(request: Request): Promise<string> {
+  const tipo = (request.headers.get('content-type')?.split(';')[0] ?? '').trim().toLowerCase();
+
+  if (!TIPOS_SOAP.includes(tipo)) {
+    throw new ErrorHttp(415, 'El Content-Type debe ser text/xml o application/soap+xml.', 'TIPO_NO_SOPORTADO');
+  }
+
+  const texto = await request.text();
+
+  if (texto.length > MAX_CARACTERES_SOAP) {
+    throw new ErrorHttp(413, 'El mensaje SOAP supera el tamaño permitido.', 'MENSAJE_MUY_GRANDE');
+  }
+
+  return texto;
+}
