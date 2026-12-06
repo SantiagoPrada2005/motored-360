@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:m="http://motored360.local/soap/mantenimiento">
+  <soap:Body>
+    <m:RegistrarServicio>
+      <m:motocicletaId>moto-001</m:motocicletaId>
+      <m:servicio>Cambio de aceite y revisión de frenos</m:servicio>
+      <m:fecha>2026-12-10T15:30:00-05:00</m:fecha>
+      <m:citaId>cita-001</m:citaId>
+      <m:observaciones>Se cambió el aceite 10W-40 y se ajustó la cadena.</m:observaciones>
+    </m:RegistrarServicio>
+  </soap:Body>
+</soap:Envelope>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:m="http://motored360.local/soap/ventas">
+  <soap:Body>
+    <m:ListarVentasPorClienteResponse>
+      <m:clienteId>cli-001</m:clienteId>
+      <m:ventas>
+        <m:item>
+          <m:id>venta-001</m:id>
+          <m:fecha>2026-12-06T15:00:00.000Z</m:fecha>
+          <m:estado>confirmada</m:estado>
+          <m:total>28500000.00</m:total>
+          <m:numeroItems>2</m:numeroItems>
+        </m:item>
+        <m:item>
+          <m:id>venta-002</m:id>
+          <m:fecha>2026-11-20T10:30:00.000Z</m:fecha>
+          <m:estado>anulada</m:estado>
+          <m:total>9500000.00</m:total>
+          <m:numeroItems>1</m:numeroItems>
+        </m:item>
+      </m:ventas>
+    </m:ListarVentasPorClienteResponse>
+  </soap:Body>
+</soap:Envelope>
