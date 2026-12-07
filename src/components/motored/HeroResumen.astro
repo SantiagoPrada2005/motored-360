@@ -2,6 +2,8 @@
 import Card from '@/components/ui/Card.astro';
 import Badge from '@/components/ui/Badge.astro';
 import Button from '@/components/ui/Button.astro';
+
+const usuario = Astro.locals.usuario;
 ---
 
 <section aria-labelledby="hero-titulo" class="flex flex-col gap-6 pb-10">
@@ -13,23 +15,33 @@ import Button from '@/components/ui/Button.astro';
 
   <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
     <div class="flex flex-col gap-4">
-      <h1 id="hero-titulo" class="text-[clamp(1.75rem,1.25rem+2vw,2.75rem)] leading-tight font-semibold tracking-tight text-text-primary">
+      <h1
+        id="hero-titulo"
+        class="text-[clamp(1.75rem,1.25rem+2vw,2.75rem)] leading-tight font-semibold tracking-tight text-text-primary"
+      >
         MOTORED 360: Plataforma interoperable comercial y posventa
       </h1>
       <p class="max-w-2xl text-base leading-relaxed text-text-secondary">
-        Base operativa desplegada en el edge con el stack de FlotaX para integrar inventario,
-        clientes, ventas, mantenimiento y seguridad mediante estándares RESTful y SOAP.
+        Centro operativo en el edge con arquitectura orientada a servicios para integrar
+        inventario de motocicletas, cartera de clientes, ventas SOAP, taller de mantenimiento y
+        control de acceso por rol.
       </p>
       <div class="flex flex-wrap gap-3 pt-1">
-        <Button href="#explorador" variant="primary">Probar Demo SOA</Button>
-        <Button href="/api/rest/health" variant="outline">Verificar Endpoint REST</Button>
+        <Button href={usuario ? '/inventario' : '/login'} variant="primary">
+          {usuario ? 'Ir al Panel Operativo' : 'Iniciar Sesión'}
+        </Button>
+        <Button href="#explorador" variant="outline">Probar Demo SOA</Button>
+        <Button href="/api/rest/health" variant="ghost">Salud REST</Button>
       </div>
     </div>
 
-    <Card as="aside" class="flex flex-col gap-3">
-      <p class="font-mono text-xs uppercase tracking-wider text-text-secondary">
-        Estado de Arquitectura Base
-      </p>
+    <Card as="aside" class="flex flex-col gap-3 border-border-accent/40">
+      <div class="flex items-center justify-between">
+        <p class="font-mono text-xs uppercase tracking-wider text-brand-accent">
+          Telemetría de Arquitectura
+        </p>
+        <span class="size-2 rounded-full bg-status-success" aria-hidden="true"></span>
+      </div>
       <dl class="grid grid-cols-2 gap-3 text-sm">
         <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3">
           <dt class="text-xs text-text-secondary">Runtime</dt>
@@ -41,7 +53,7 @@ import Button from '@/components/ui/Button.astro';
         </div>
         <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3">
           <dt class="text-xs text-text-secondary">Módulos</dt>
-          <dd class="mt-0.5 font-mono font-semibold text-text-primary">5 Obligatorios</dd>
+          <dd class="mt-0.5 font-mono font-semibold text-text-primary">5 Activos</dd>
         </div>
         <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3">
           <dt class="text-xs text-text-secondary">Validación</dt>

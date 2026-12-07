@@ -1,0 +1,46 @@
+---
+import LayoutBase from '@/layouts/LayoutBase.astro';
+import Badge from '@/components/ui/Badge.astro';
+import AccesoDenegado from '@/components/ui/AccesoDenegado.astro';
+import MantenimientoPanelIsland from '@/components/motored/MantenimientoPanelIsland';
+import { listarClientes } from '@/lib/services/clientes';
+import { listarMotocicletas } from '@/lib/services/inventario';
+
+const usuario = Astro.locals.usuario;
+
+if (!usuario) {
+  return Astro.redirect('/login');
+}
+
+const autorizado = usuario.rol === 'administrador' || usuario.rol === 'tecnico';
+const [clientes, motocicletas] = autorizado
+  ? await Promise.all([listarClientes(), listarMotocicletas()])
+  : [[], []];
+---
+
+<LayoutBase title="Mantenimiento · MOTORED 360">
+  {
+    !autorizado ? (
+      <AccesoDenegado rolActual={usuario.rol} modulo="Mantenimiento y Posventa" />
+    ) : (
+      <section class="flex flex-col gap-6">
+        <header class="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <Badge variant="soap">SOAP · /api/soap/mantenimiento?wsdl</Badge>
+              <Badge variant="neutral">Admin y Técnico</Badge>
+            </div>
+            <h1 class="text-2xl font-semibold tracking-tight text-text-primary">
+              Mantenimiento y Posventa
+            </h1>
+            <p class="text-sm text-text-secondary">
+              Programación de citas, registro de servicios técnicos y seguimiento de estados.
+            </p>
+          </div>
+        </header>
+
+        <MantenimientoPanelIsland client:load clientes={clientes} motocicletas={motocicletas} />
+      </section>
+    )
+  }
+</LayoutBase>

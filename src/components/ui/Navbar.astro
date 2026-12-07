@@ -1,38 +1,54 @@
 ---
+import UserSessionBarIsland from '@/components/motored/UserSessionBarIsland';
+import type { Rol } from '@/db/schema';
+import type { UsuarioSesion } from '@/lib/auth/session';
+
 interface NavItem {
   label: string;
   href: string;
+  roles?: readonly Rol[] | undefined;
 }
 
 interface Props {
   currentPath: string;
+  usuario?: UsuarioSesion | null | undefined;
 }
 
-const { currentPath } = Astro.props;
+const { currentPath, usuario = null } = Astro.props;
 
-const navItems: NavItem[] = [
+const todosLosItems: NavItem[] = [
   { label: 'Inicio', href: '/' },
-  { label: 'Módulos SOA', href: '/#modulos' },
-  { label: 'Explorador API', href: '/#explorador' },
-  { label: 'Salud REST', href: '/api/rest/health' },
+  { label: 'Inventario', href: '/inventario', roles: ['administrador', 'vendedor', 'tecnico'] },
+  { label: 'Clientes', href: '/clientes', roles: ['administrador', 'vendedor'] },
+  { label: 'Ventas', href: '/ventas', roles: ['administrador', 'vendedor'] },
+  { label: 'Mantenimiento', href: '/mantenimiento', roles: ['administrador', 'tecnico'] },
+  { label: 'Usuarios', href: '/usuarios', roles: ['administrador'] },
 ];
+
+const navItems = todosLosItems.filter((item) => {
+  if (!item.roles) {
+    return true;
+  }
+
+  return usuario !== null && item.roles.includes(usuario.rol);
+});
 ---
 
-<header class="sticky top-0 z-30 border-b border-border-subtle bg-surface-canvas/90 backdrop-blur-md">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+<header class="sticky top-0 z-30 border-b border-border-subtle bg-surface-canvas/85 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
     <a
       href="/"
       class="inline-flex min-h-11 items-center gap-3 font-semibold tracking-tight text-text-primary"
     >
       <span
-        class="grid size-9 place-items-center rounded-[var(--radius-control)] border border-border-strong bg-surface-card font-mono text-xs font-bold text-text-primary"
+        class="grid size-9 place-items-center rounded-[var(--radius-control)] border border-border-accent bg-surface-card font-mono text-xs font-bold tracking-wider text-brand-accent"
         aria-hidden="true"
       >
         M360
       </span>
       <span class="flex flex-col leading-tight">
-        <span class="text-sm font-semibold">MOTORED 360</span>
-        <span class="text-xs font-normal text-text-secondary">Servicios Web · INTEP</span>
+        <span class="text-sm font-semibold tracking-wide">MOTORED 360</span>
+        <span class="font-mono text-[11px] font-normal text-text-muted">SOA · REST + SOAP</span>
       </span>
     </a>
 
@@ -40,7 +56,8 @@ const navItems: NavItem[] = [
       <ul class="flex flex-wrap items-center gap-1">
         {
           navItems.map((item) => {
-            const isCurrent = item.href === '/' && currentPath === '/';
+            const isCurrent =
+              item.href === '/' ? currentPath === '/' : currentPath.startsWith(item.href);
             return (
               <li>
                 <a
@@ -49,7 +66,7 @@ const navItems: NavItem[] = [
                   class:list={[
                     'inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-sm font-medium transition-colors duration-150',
                     isCurrent
-                      ? 'border border-border-strong bg-surface-card text-text-primary'
+                      ? 'border border-border-accent bg-surface-card text-text-primary'
                       : 'text-text-secondary hover:bg-surface-card/70 hover:text-text-primary',
                   ]}
                 >
@@ -61,5 +78,7 @@ const navItems: NavItem[] = [
         }
       </ul>
     </nav>
+
+    <UserSessionBarIsland client:load usuario={usuario} />
   </div>
 </header>
