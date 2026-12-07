@@ -19,16 +19,16 @@
     "deploy": "astro check && astro build && wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.7",
-    "@astrojs/react": "7.1.8",
+    "@astrojs/cloudflare": "14.4.10",
+    "@astrojs/react": "7.1.9",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "7.4.11",
-    "better-auth": "^1.7.21",
+    "astro": "7.4.14",
+    "better-auth": "^1.7.29",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
     "fast-xml-parser": "^5.12.1",
     "fast-xml-validator": "^1.4.4",
-    "lucide-react": "^1.49.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
@@ -36,15 +36,15 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@cloudflare/workers-types": "^5.20261110.1",
+    "@cloudflare/workers-types": "^5.20261203.1",
     "@libsql/client": "^0.18.0",
-    "@types/node": "^26.6.4",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "drizzle-kit": "^0.30.6",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
-    "wrangler": "^4.160.1"
+    "wrangler": "^4.171.0"
   }
 }
