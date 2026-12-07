@@ -1,0 +1,44 @@
+---
+import LayoutBase from '@/layouts/LayoutBase.astro';
+import LoginFormIsland from '@/components/motored/LoginFormIsland';
+import Badge from '@/components/ui/Badge.astro';
+
+if (Astro.locals.usuario) {
+  return Astro.redirect('/inventario');
+}
+---
+
+<LayoutBase title="Iniciar sesión · MOTORED 360">
+  <section class="mx-auto grid max-w-4xl gap-8 py-6 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap gap-2">
+        <Badge variant="security">JWT + Cookie Session</Badge>
+        <Badge variant="soap">RBAC Estricto</Badge>
+      </div>
+      <h2 class="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
+        Centro de Operaciones Comercial y Posventa
+      </h2>
+      <p class="text-sm leading-relaxed text-text-secondary">
+        Accede al ecosistema interoperable de MOTORED 360. Cada perfil habilita únicamente las
+        operaciones autorizadas sobre inventario REST, cartera de clientes, ventas SOAP y taller de
+        mantenimiento.
+      </p>
+      <dl class="grid grid-cols-3 gap-3 pt-2 font-mono text-xs">
+        <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-card p-3">
+          <dt class="text-text-muted">ADMIN</dt>
+          <dd class="mt-1 text-text-primary">Control total</dd>
+        </div>
+        <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-card p-3">
+          <dt class="text-text-muted">VENDEDOR</dt>
+          <dd class="mt-1 text-text-primary">Clientes + Ventas</dd>
+        </div>
+        <div class="rounded-[var(--radius-control)] border border-border-subtle bg-surface-card p-3">
+          <dt class="text-text-muted">TÉCNICO</dt>
+          <dd class="mt-1 text-text-primary">Posventa + Citas</dd>
+        </div>
+      </dl>
+    </div>
+
+    <LoginFormIsland client:load />
+  </section>
+</LayoutBase>

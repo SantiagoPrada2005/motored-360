@@ -1,0 +1,46 @@
+---
+import LayoutBase from '@/layouts/LayoutBase.astro';
+import Badge from '@/components/ui/Badge.astro';
+import AccesoDenegado from '@/components/ui/AccesoDenegado.astro';
+import VentasPanelIsland from '@/components/motored/VentasPanelIsland';
+import { listarClientes } from '@/lib/services/clientes';
+import { listarMotocicletas } from '@/lib/services/inventario';
+
+const usuario = Astro.locals.usuario;
+
+if (!usuario) {
+  return Astro.redirect('/login');
+}
+
+const autorizado = usuario.rol === 'administrador' || usuario.rol === 'vendedor';
+const [clientes, motocicletas] = autorizado
+  ? await Promise.all([listarClientes(), listarMotocicletas()])
+  : [[], []];
+---
+
+<LayoutBase title="Ventas · MOTORED 360">
+  {
+    !autorizado ? (
+      <AccesoDenegado rolActual={usuario.rol} modulo="Gestión de Ventas" />
+    ) : (
+      <section class="flex flex-col gap-6">
+        <header class="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <Badge variant="soap">SOAP · /api/soap/ventas?wsdl</Badge>
+              <Badge variant="neutral">Admin y Vendedor</Badge>
+            </div>
+            <h1 class="text-2xl font-semibold tracking-tight text-text-primary">
+              Gestión de Ventas
+            </h1>
+            <p class="text-sm text-text-secondary">
+              Orquestación de ventas con descuento atómico de inventario, consulta y anulación.
+            </p>
+          </div>
+        </header>
+
+        <VentasPanelIsland client:load clientes={clientes} motocicletas={motocicletas} />
+      </section>
+    )
+  }
+</LayoutBase>

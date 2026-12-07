@@ -3,34 +3,45 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  /* Paleta canónica neutra (FlotaX base) + acento técnico */
-  --color-surface-canvas: #111827;
-  --color-surface-card: #1f2937;
-  --color-surface-elevated: #273244;
-  --color-border-subtle: rgba(156, 163, 175, 0.24);
-  --color-border-strong: rgba(156, 163, 175, 0.45);
+  /* Paleta futurista tecnológica sobria: grafito profundo, titanio y cian de precisión */
+  --color-surface-canvas: #090d14;
+  --color-surface-card: #111824;
+  --color-surface-elevated: #182234;
+  --color-border-subtle: rgba(148, 163, 184, 0.16);
+  --color-border-strong: rgba(148, 163, 184, 0.34);
+  --color-border-accent: rgba(56, 189, 248, 0.38);
 
-  --color-text-primary: #ededed;
-  --color-text-secondary: #9ca3af;
-  --color-text-muted: #6b7280;
-  --color-text-inverted: #111827;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-text-inverted: #090d14;
 
-  --color-brand-primary: #ededed;
-  --color-brand-accent: #3b82f6;
+  --color-brand-primary: #e2e8f0;
+  --color-brand-accent: #38bdf8;
   --color-status-success: #10b981;
   --color-status-warning: #f59e0b;
+  --color-status-danger: #ef4444;
 
   /* Tipografía y radios */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --radius-card: 16px;
-  --radius-control: 12px;
+  --radius-control: 10px;
   --radius-pill: 9999px;
 }
 
 :root {
   color-scheme: dark;
+}
+
+/* Fondo técnico sutil tipo telemetría */
+.bg-tech-grid {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.08), transparent 70%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 
 /* Ergonomía móvil universal: piso de 16px en inputs para evitar auto-zoom en iOS WebKit */
@@ -50,7 +61,7 @@ select {
 
 /* Indicador de foco accesible de alto contraste */
 :where(a:any-link, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid var(--color-brand-primary);
+  outline: 2px solid var(--color-brand-accent);
   outline-offset: 2px;
 }
 

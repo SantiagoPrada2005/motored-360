@@ -9,7 +9,7 @@ const { as: Tag = 'article', class: className } = Astro.props;
 
 <Tag
   class:list={[
-    'rounded-[var(--radius-card)] border border-border-subtle bg-surface-card p-5',
+    'rounded-[var(--radius-card)] border border-border-subtle bg-surface-card/90 p-5 backdrop-blur-sm transition-colors duration-150',
     className,
   ]}
 >

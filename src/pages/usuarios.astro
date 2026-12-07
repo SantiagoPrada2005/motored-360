@@ -1,0 +1,43 @@
+---
+import LayoutBase from '@/layouts/LayoutBase.astro';
+import Badge from '@/components/ui/Badge.astro';
+import AccesoDenegado from '@/components/ui/AccesoDenegado.astro';
+import UsuariosPanelIsland from '@/components/motored/UsuariosPanelIsland';
+import { listarUsuarios } from '@/lib/services/usuarios';
+
+const usuario = Astro.locals.usuario;
+
+if (!usuario) {
+  return Astro.redirect('/login');
+}
+
+const autorizado = usuario.rol === 'administrador';
+const usuarios = autorizado ? await listarUsuarios() : [];
+---
+
+<LayoutBase title="Usuarios · MOTORED 360">
+  {
+    !autorizado ? (
+      <AccesoDenegado rolActual={usuario.rol} modulo="Administración de Usuarios" />
+    ) : (
+      <section class="flex flex-col gap-6">
+        <header class="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <Badge variant="security">RBAC · /api/rest/usuarios</Badge>
+              <Badge variant="neutral">Solo Administrador</Badge>
+            </div>
+            <h1 class="text-2xl font-semibold tracking-tight text-text-primary">
+              Seguridad y Usuarios
+            </h1>
+            <p class="text-sm text-text-secondary">
+              Administración de cuentas corporativas y asignación de roles operativos.
+            </p>
+          </div>
+        </header>
+
+        <UsuariosPanelIsland client:load iniciales={usuarios} usuarioActualId={usuario.id} />
+      </section>
+    )
+  }
+</LayoutBase>

@@ -1,0 +1,37 @@
+---
+import LayoutBase from '@/layouts/LayoutBase.astro';
+import Badge from '@/components/ui/Badge.astro';
+import InventarioPanelIsland from '@/components/motored/InventarioPanelIsland';
+import { listarMotocicletas } from '@/lib/services/inventario';
+
+const usuario = Astro.locals.usuario;
+
+if (!usuario) {
+  return Astro.redirect('/login');
+}
+
+const motocicletas = await listarMotocicletas();
+---
+
+<LayoutBase title="Inventario · MOTORED 360">
+  <section class="flex flex-col gap-6">
+    <header class="flex flex-wrap items-end justify-between gap-4 border-b border-border-subtle pb-5">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <Badge variant="rest">REST · /api/rest/motocicletas</Badge>
+          <Badge variant="neutral">
+            {usuario.rol === 'administrador' ? 'Lectura y escritura' : 'Solo lectura'}
+          </Badge>
+        </div>
+        <h1 class="text-2xl font-semibold tracking-tight text-text-primary">
+          Inventario de Motocicletas
+        </h1>
+        <p class="text-sm text-text-secondary">
+          Control de catálogo, cilindraje, precios y existencias en tiempo real.
+        </p>
+      </div>
+    </header>
+
+    <InventarioPanelIsland client:load iniciales={motocicletas} rol={usuario.rol} />
+  </section>
+</LayoutBase>

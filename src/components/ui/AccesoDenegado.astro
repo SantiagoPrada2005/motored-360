@@ -1,0 +1,38 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import Card from '@/components/ui/Card.astro';
+import type { Rol } from '@/db/schema';
+
+interface Props {
+  rolActual: Rol;
+  modulo: string;
+}
+
+const { rolActual, modulo } = Astro.props;
+---
+
+<section class="mx-auto flex max-w-xl flex-col items-center py-12">
+  <Card class="flex w-full flex-col gap-5 border-status-danger/30">
+    <div class="flex items-center justify-between gap-3">
+      <Badge variant="danger">403 · ACCESO RESTRINGIDO</Badge>
+      <span class="font-mono text-xs text-text-muted">ROL: {rolActual.toUpperCase()}</span>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <h1 class="text-xl font-semibold tracking-tight text-text-primary">
+        Sin permisos para {modulo}
+      </h1>
+      <p class="text-sm leading-relaxed text-text-secondary">
+        Tu perfil actual (<span class="font-mono text-text-primary">{rolActual}</span>) no tiene
+        autorización para operar este módulo. Si necesitas acceso, solicita el cambio a un
+        administrador del sistema.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap gap-3 pt-1">
+      <Button href="/inventario" variant="primary">Ir a Inventario</Button>
+      <Button href="/" variant="outline">Volver al inicio</Button>
+    </div>
+  </Card>
+</section>

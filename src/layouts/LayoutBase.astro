@@ -13,6 +13,7 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const usuario = Astro.locals.usuario;
 ---
 
 <!doctype html>
@@ -20,11 +21,11 @@ const currentPath = Astro.url.pathname;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111827" />
+    <meta name="theme-color" content="#090d14" />
     <meta name="description" content={description} />
     <title>{title}</title>
   </head>
-  <body class="flex min-h-dvh flex-col bg-surface-canvas font-sans text-text-primary antialiased">
+  <body class="bg-tech-grid flex min-h-dvh flex-col bg-surface-canvas font-sans text-text-primary antialiased">
     <a
       href="#contenido-principal"
       class="visually-hidden rounded-[var(--radius-control)] bg-brand-primary px-4 py-2 text-sm font-semibold text-text-inverted focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-50"
@@ -32,16 +33,16 @@ const currentPath = Astro.url.pathname;
       Saltar al contenido principal
     </a>
 
-    <Navbar currentPath={currentPath} />
+    <Navbar currentPath={currentPath} usuario={usuario} />
 
-    <main id="contenido-principal" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+    <main id="contenido-principal" class="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
       <slot />
     </main>
 
-    <footer class="border-t border-border-subtle bg-surface-canvas">
-      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>MOTORED 360 · Proyecto Integrador Servicios Web (INTEP · Semestre 6)</p>
-        <p class="font-mono">Astro 7 · React 19 · Cloudflare Workers · D1 · Drizzle · Zod v4</p>
+    <footer class="border-t border-border-subtle bg-surface-canvas/90">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>MOTORED 360 · Plataforma Comercial y Posventa (INTEP · Semestre 6)</p>
+        <p class="font-mono text-text-muted">Astro 7 · React 19 · Cloudflare Workers · D1 · Drizzle · Zod v4</p>
       </div>
     </footer>
   </body>
