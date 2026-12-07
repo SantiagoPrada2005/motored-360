@@ -24,7 +24,6 @@ import {
 } from './charts/DeckVisualDiagrams';
 import {
   InteractiveRbacGate,
-  IslandsArchitectureVisual,
   StackConstellationMap,
 } from './charts/InteractiveStackVisuals';
 import {
@@ -33,6 +32,30 @@ import {
   SoaArchitectureBlueprint,
   SoaPatternsCanvas,
 } from './diagrams/SoaVisualBlueprints';
+import {
+  AstroActionsBlueprint,
+  AuthDualFlowBlueprint,
+  TailwindTiersBlueprint,
+  ZodBoundaryBlueprint,
+} from './diagrams/StackDeepDiveBlueprints';
+import {
+  DrizzleD1SecurityDeepDive,
+  DrizzleWorkflowDeepDive,
+  EdgeConceptDeepDive,
+} from './diagrams/EdgeDrizzleDeepDive';
+import {
+  AuthPassesGraphic,
+  DrizzleMoldGraphic,
+  EdgeProximityGraphic,
+  ErLegendStrip,
+  IslandsMetaphorGraphic,
+  PatternsMetaphorStrip,
+  RbacKeyringsGraphic,
+  RestVsSoapMetaphor,
+  SoaAnalogyBanner,
+  TailwindLegoGraphic,
+  ZodScannerGraphic,
+} from './diagrams/ConceptVisualCards';
 
 interface SlideCardProps {
   index: number;
@@ -165,7 +188,7 @@ function SlideStackFooter({
 }
 
 /**
- * Renderiza cada una de las 10 láminas magistrales inmersivas en gran formato.
+ * Renderiza cada una de las 15 láminas magistrales inmersivas en gran formato.
  */
 export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.Element {
   const meta = INDICE_DIAPOSITIVAS[index] ?? INDICE_DIAPOSITIVAS[0];
@@ -188,7 +211,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             <span className="font-mono font-semibold">INTEP · Semestre 6 · Exposición Técnica</span>
             <span className="inline-flex items-center gap-2 rounded-full bg-deck-ice px-3.5 py-1 font-mono text-[11px] font-bold text-deck-cobalt">
               <span className="size-2 rounded-full bg-deck-pop" aria-hidden="true" />
-              10 Láminas Gráficas · SOA + Edge
+              17 Láminas Gráficas · SOA + Edge + Drizzle
             </span>
           </div>
 
@@ -213,8 +236,9 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
                 <TechBadgePill id="cloudflare" label="Workers + D1 + R2" />
                 <TechBadgePill id="astro" label="Astro 7 SSR" />
                 <TechBadgePill id="react" label="React 19" />
-                <TechBadgePill id="soap" label="REST + SOAP" />
-                <TechBadgePill id="betterauth" label="Better Auth + RBAC" />
+                <TechBadgePill id="drizzle" label="Drizzle ORM" />
+                <TechBadgePill id="zod" label="Zod v4" />
+                <TechBadgePill id="betterauth" label="Better Auth" />
               </div>
 
               {mode === 'card' && abrir && (
@@ -225,7 +249,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
                     className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-deck-cobalt px-6 text-xs font-bold text-deck-white shadow-md transition-transform duration-150 hover:bg-deck-cobalt-deep active:scale-[0.98]"
                   >
                     <Maximize2 className="size-4" aria-hidden="true" />
-                    Abrir Modo Proyector (10 Láminas)
+                    Abrir Modo Proyector (17 Láminas)
                   </button>
                   <a
                     href="#slide-02"
@@ -244,7 +268,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
         </article>
       );
 
-    /* 02 · ARQUITECTURA SOA EN VIVO (ESTRELLA) */
+    /* 02 · ARQUITECTURA SOA EN VIVO */
     case 1:
       return (
         <article
@@ -259,6 +283,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             mode={mode}
             onOpen={abrir}
           />
+          <SoaAnalogyBanner />
           <SoaArchitectureBlueprint />
           <SlideStackFooter tags={meta.tagsStack} />
         </article>
@@ -279,6 +304,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             mode={mode}
             onOpen={abrir}
           />
+          <RestVsSoapMetaphor />
           <RestVsSoapAnatomy />
           <ProtocolQuadrantMatrix />
         </article>
@@ -299,12 +325,13 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             mode={mode}
             onOpen={abrir}
           />
+          <PatternsMetaphorStrip />
           <SoaPatternsCanvas />
           <SlideStackFooter tags={meta.tagsStack} />
         </article>
       );
 
-    /* 05 · STACK COMPLETO POR ESTRATOS (OSCURA PARA RITMO) */
+    /* 05 · STACK COMPLETO POR ESTRATOS */
     case 4:
       return (
         <article
@@ -343,7 +370,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
         </article>
       );
 
-    /* 06 · ARQUITECTURA DE ISLAS (ASTRO 7 + REACT 19 + TAILWIND V4) */
+    /* 06 · ASTRO 7 SSR + REACT 19 ISLANDS + ASTRO ACTIONS (NUEVA PROFUNDA) */
     case 5:
       return (
         <article
@@ -358,16 +385,55 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             mode={mode}
             onOpen={abrir}
           />
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-            <IslandsArchitectureVisual compact={false} />
-            <StaircaseArchitectureChart />
-          </div>
+          <IslandsMetaphorGraphic />
+          <AstroActionsBlueprint />
           <SlideStackFooter tags={meta.tagsStack} />
         </article>
       );
 
-    /* 07 · INFRAESTRUCTURA CLOUDFLARE EDGE (COBALTO) */
+    /* 07 · TAILWIND CSS V4 Y ARQUITECTURA POR 3 TIERS (NUEVA) */
     case 6:
+      return (
+        <article
+          id={meta.id}
+          className="flex flex-col gap-5 rounded-[var(--radius-deck)] border border-deck-ice-strong bg-deck-white p-6 shadow-lg shadow-deck-ink/8 sm:p-9"
+        >
+          <SlideTopBar
+            numero={meta.numero}
+            categoria={meta.categoria}
+            titulo={meta.titulo}
+            resumen={meta.resumen}
+            mode={mode}
+            onOpen={abrir}
+          />
+          <TailwindLegoGraphic />
+          <TailwindTiersBlueprint />
+          <SlideStackFooter tags={meta.tagsStack} />
+        </article>
+      );
+
+    /* 08 · ¿QUÉ ES EL EDGE COMPUTING? LA VENTAJA CLOUDFLARE (NUEVA) */
+    case 7:
+      return (
+        <article
+          id={meta.id}
+          className="flex flex-col gap-5 rounded-[var(--radius-deck)] border border-deck-ice-strong bg-deck-white p-6 shadow-lg shadow-deck-ink/8 sm:p-9"
+        >
+          <SlideTopBar
+            numero={meta.numero}
+            categoria={meta.categoria}
+            titulo={meta.titulo}
+            resumen={meta.resumen}
+            mode={mode}
+            onOpen={abrir}
+          />
+          <EdgeConceptDeepDive />
+          <SlideStackFooter tags={meta.tagsStack} />
+        </article>
+      );
+
+    /* 09 · BINDINGS CLOUDFLARE EDGE */
+    case 8:
       return (
         <article
           id={meta.id}
@@ -382,6 +448,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             mode={mode}
             onOpen={abrir}
           />
+          <EdgeProximityGraphic />
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="rounded-2xl bg-deck-white p-4 shadow-md">
               <EdgeBindingsVisual className="mx-auto h-auto w-full max-w-[520px]" />
@@ -412,8 +479,8 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
         </article>
       );
 
-    /* 08 · MODELO ENTIDAD-RELACIÓN SVG REAL */
-    case 7:
+    /* 10 · DRIZZLE ORM PASO A PASO: SCHEMA, MIGRACIONES, TIPOS Y ZOD (NUEVA) */
+    case 9:
       return (
         <article
           id={meta.id}
@@ -427,13 +494,97 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             mode={mode}
             onOpen={abrir}
           />
+          <DrizzleWorkflowDeepDive />
+          <SlideStackFooter tags={meta.tagsStack} />
+        </article>
+      );
+
+    /* 11 · SEGURIDAD Y PODER DE DRIZZLE + CLOUDFLARE D1 (MEJORADA) */
+    case 10:
+      return (
+        <article
+          id={meta.id}
+          className="flex flex-col gap-5 rounded-[var(--radius-deck)] border border-deck-ice-strong bg-deck-white p-6 shadow-lg shadow-deck-ink/8 sm:p-9"
+        >
+          <SlideTopBar
+            numero={meta.numero}
+            categoria={meta.categoria}
+            titulo={meta.titulo}
+            resumen={meta.resumen}
+            mode={mode}
+            onOpen={abrir}
+          />
+          <DrizzleMoldGraphic />
+          <DrizzleD1SecurityDeepDive />
+          <SlideStackFooter tags={meta.tagsStack} />
+        </article>
+      );
+
+    /* 12 · ZOD V4: VALIDACIÓN ESTRICTA EN FRONTERA */
+    case 11:
+      return (
+        <article
+          id={meta.id}
+          className="flex flex-col gap-5 rounded-[var(--radius-deck)] border border-deck-ice-strong bg-deck-white p-6 shadow-lg shadow-deck-ink/8 sm:p-9"
+        >
+          <SlideTopBar
+            numero={meta.numero}
+            categoria={meta.categoria}
+            titulo={meta.titulo}
+            resumen={meta.resumen}
+            mode={mode}
+            onOpen={abrir}
+          />
+          <ZodScannerGraphic />
+          <ZodBoundaryBlueprint />
+          <SlideStackFooter tags={meta.tagsStack} />
+        </article>
+      );
+
+    /* 13 · BETTER AUTH + JWT HÍBRIDO Y MIDDLEWARE */
+    case 12:
+      return (
+        <article
+          id={meta.id}
+          className="flex flex-col gap-5 rounded-[var(--radius-deck)] border border-deck-ice-strong bg-deck-white p-6 shadow-lg shadow-deck-ink/8 sm:p-9"
+        >
+          <SlideTopBar
+            numero={meta.numero}
+            categoria={meta.categoria}
+            titulo={meta.titulo}
+            resumen={meta.resumen}
+            mode={mode}
+            onOpen={abrir}
+          />
+          <AuthPassesGraphic />
+          <AuthDualFlowBlueprint />
+          <SlideStackFooter tags={meta.tagsStack} />
+        </article>
+      );
+
+    /* 14 · MODELO ENTIDAD-RELACIÓN SVG REAL */
+    case 13:
+      return (
+        <article
+          id={meta.id}
+          className="flex flex-col gap-5 rounded-[var(--radius-deck)] border border-deck-ice-strong bg-deck-white p-6 shadow-lg shadow-deck-ink/8 sm:p-9"
+        >
+          <SlideTopBar
+            numero={meta.numero}
+            categoria={meta.categoria}
+            titulo={meta.titulo}
+            resumen={meta.resumen}
+            mode={mode}
+            onOpen={abrir}
+          />
+          <ErLegendStrip />
           <ErSvgBlueprint />
           <SlideStackFooter tags={meta.tagsStack} />
         </article>
       );
 
-    /* 09 · SEGURIDAD RA3 Y COMPUERTA RBAC EN VIVO */
-    case 8:
+    /* 15 · SEGURIDAD RA3 Y COMPUERTA RBAC EN VIVO */
+    case 14:
       return (
         <article
           id={meta.id}
@@ -447,6 +598,7 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             mode={mode}
             onOpen={abrir}
           />
+          <RbacKeyringsGraphic />
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
             <InteractiveRbacGate compact={false} />
             <div className="flex flex-col gap-4">
@@ -458,7 +610,42 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
         </article>
       );
 
-    /* 10 · CALIDAD VERIFICADA Y DEMO EN VIVO */
+    /* 16 · CALIDAD VERIFICADA: VITEST 93/93 Y CERO DEUDA */
+    case 15:
+      return (
+        <article
+          id={meta.id}
+          className="flex flex-col gap-5 rounded-[var(--radius-deck)] bg-deck-ink p-6 text-deck-white shadow-xl shadow-deck-ink/15 sm:p-9"
+        >
+          <SlideTopBar
+            numero={meta.numero}
+            categoria={meta.categoria}
+            titulo={meta.titulo}
+            resumen={meta.resumen}
+            dark
+            mode={mode}
+            onOpen={abrir}
+          />
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:items-center">
+            <div className="rounded-2xl bg-deck-white p-4 text-deck-ink">
+              <VerificationCharts />
+            </div>
+            <div className="flex flex-col gap-4 rounded-2xl bg-deck-white p-4 text-deck-ink">
+              <StaircaseArchitectureChart />
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-deck-cobalt px-4 py-2.5 text-xs font-bold text-deck-white">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="size-4 text-deck-sky" aria-hidden="true" />
+                  astro check: 0 errors, 0 warnings, 0 hints
+                </span>
+                <span className="font-mono text-[10px]">pnpm check + build</span>
+              </div>
+            </div>
+          </div>
+          <SlideStackFooter tags={meta.tagsStack} dark />
+        </article>
+      );
+
+    /* 17 · DEMO EN VIVO Y CIERRE */
     default:
       return (
         <article
@@ -475,61 +662,57 @@ export function VisualSlide({ index, mode, onOpenSlide }: SlideCardProps): JSX.E
             onOpen={abrir}
           />
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <VerificationCharts />
-
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-deck-border-light bg-deck-cobalt-deep p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-deck-sky">
-                  <CheckCircle2 className="size-4" aria-hidden="true" />
-                  astro check: 0 errors, 0 warnings
-                </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-deck-pop px-3 py-0.5 font-mono text-[10px] font-bold">
-                  <ShieldCheck className="size-3.5" aria-hidden="true" />
-                  93/93 Vitest PASS
-                </span>
-              </div>
-
-              <p className="text-xs leading-relaxed text-deck-ice sm:text-sm">
-                Plataforma desplegada en Cloudflare Workers lista para demostrar consultas REST,
-                contratos WSDL SOAP, seguridad por roles y flujo transaccional en vivo.
-              </p>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <a
-                  href="/#explorador"
-                  className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-white px-4 text-xs font-bold text-deck-cobalt transition-transform hover:-translate-y-0.5"
-                >
-                  <span>Explorador SOA en Vivo</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="/api/rest/health"
-                  className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-cobalt px-4 font-mono text-[11px] font-bold text-deck-white transition-transform hover:-translate-y-0.5"
-                >
-                  <span>/api/rest/health</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="/api/soap/ventas?wsdl"
-                  className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-cobalt px-4 font-mono text-[11px] font-bold text-deck-white transition-transform hover:-translate-y-0.5"
-                >
-                  <span>/api/soap/ventas?wsdl</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="/api/soap/mantenimiento?wsdl"
-                  className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-cobalt px-4 font-mono text-[11px] font-bold text-deck-white transition-transform hover:-translate-y-0.5"
-                >
-                  <span>/api/soap/mantenimiento?wsdl</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-              </div>
-
-              <p className="border-t border-deck-border-light pt-2 font-mono text-[11px] text-deck-ice">
-                Producción: https://motored360.innovaweb.pro/
-              </p>
+          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-deck-border-light bg-deck-cobalt-deep p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 font-mono text-xs font-bold text-deck-sky">
+                <CheckCircle2 className="size-4" aria-hidden="true" />
+                Edge Operativo · Cloudflare Workers
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-deck-pop px-3 py-0.5 font-mono text-[10px] font-bold">
+                <ShieldCheck className="size-3.5" aria-hidden="true" />
+                93/93 Vitest PASS
+              </span>
             </div>
+
+            <p className="max-w-3xl text-xs leading-relaxed text-deck-ice sm:text-sm">
+              Plataforma desplegada en Cloudflare Workers lista para demostrar consultas REST,
+              contratos WSDL SOAP, seguridad por roles, Drizzle ORM en D1 y flujo transaccional en vivo.
+            </p>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <a
+                href="/#explorador"
+                className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-white px-4 text-xs font-bold text-deck-cobalt transition-transform hover:-translate-y-0.5"
+              >
+                <span>Explorador SOA</span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/api/rest/health"
+                className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-cobalt px-4 font-mono text-[11px] font-bold text-deck-white transition-transform hover:-translate-y-0.5"
+              >
+                <span>/api/rest/health</span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/api/soap/ventas?wsdl"
+                className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-cobalt px-4 font-mono text-[11px] font-bold text-deck-white transition-transform hover:-translate-y-0.5"
+              >
+                <span>/api/soap/ventas?wsdl</span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/api/soap/mantenimiento?wsdl"
+                className="inline-flex min-h-11 items-center justify-between rounded-xl bg-deck-cobalt px-4 font-mono text-[11px] font-bold text-deck-white transition-transform hover:-translate-y-0.5"
+              >
+                <span>/api/soap/mantenimiento?wsdl</span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
+
+            <p className="border-t border-deck-border-light pt-3 font-mono text-[11px] text-deck-ice">
+              Producción: https://motored360.innovaweb.pro/
+            </p>
           </div>
 
           <SlideStackFooter tags={meta.tagsStack} dark />

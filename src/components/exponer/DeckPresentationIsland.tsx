@@ -112,7 +112,7 @@ export default function DeckPresentationIsland(): JSX.Element {
           className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-deck-cobalt px-5 text-xs font-bold text-deck-white transition-transform duration-150 hover:bg-deck-cobalt-deep active:scale-[0.98]"
         >
           <Presentation className="size-4" aria-hidden="true" />
-          Modo Proyector (10 Láminas)
+          Modo Proyector (17 Láminas)
         </button>
       </nav>
 
