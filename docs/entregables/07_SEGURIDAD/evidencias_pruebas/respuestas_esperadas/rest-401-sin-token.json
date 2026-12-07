@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "Debes iniciar sesión para realizar esta operación.",
+  "codigo": "NO_AUTENTICADO"
+}

@@ -9,6 +9,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integracion": "tsx tests/integracion/prueba-orquestador.ts && tsx tests/integracion/prueba-adaptador.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply motored360-db --local",
     "db:migrate:remote": "wrangler d1 migrations apply motored360-db --remote",
@@ -41,6 +44,7 @@
     "drizzle-kit": "^0.30.6",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
     "wrangler": "^4.160.1"
   }
 }
