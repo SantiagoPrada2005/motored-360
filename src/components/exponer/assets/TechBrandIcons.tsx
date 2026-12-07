@@ -13,7 +13,6 @@ export type TechIconId =
   | 'betterauth'
   | 'rest'
   | 'soap'
-  | 'python'
   | 'vitest';
 
 interface IconProps {
@@ -116,25 +115,6 @@ export function TechBrandIcon({ id, className = 'size-5' }: IconProps): JSX.Elem
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
           <path d="m7.5 8-4 4 4 4M16.5 8l4 4-4 4M13.5 5.5l-3 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case 'python':
-      return (
-        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path
-            d="M12 4c-2.8 0-3.5 1.2-3.5 2.8V9h5.2v1H7.2C5.4 10 4 11.2 4 13.4c0 2.1 1.2 3.3 2.9 3.3h1.6v-2.1c0-1.6 1.3-2.9 3-2.9h4c1.4 0 2.5-1.1 2.5-2.5V6.8C18 5.2 16.2 4 12 4Z"
-            fill="currentColor"
-            fillOpacity="0.22"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <circle cx="10.2" cy="6.6" r="0.9" fill="currentColor" />
-          <path
-            d="M12 20c2.8 0 3.5-1.2 3.5-2.8V15h-5.2v-1h6.5c1.8 0 3.2-1.2 3.2-3.4 0-2.1-1.2-3.3-2.9-3.3h-1.6v2.1c0 1.6-1.3 2.9-3 2.9h-4C7.1 12.3 6 13.4 6 14.8v2.4C6 18.8 7.8 20 12 20Z"
-            stroke="currentColor"
-            strokeWidth="1.5"
-          />
-          <circle cx="13.8" cy="17.4" r="0.9" fill="currentColor" />
         </svg>
       );
     case 'vitest':

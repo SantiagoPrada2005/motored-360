@@ -19,7 +19,7 @@ interface VisualProps {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 1. StackConstellationMap — Mapa visual de las 12 tecnologías por carril    */
+/* 1. StackConstellationMap — Mapa visual de las 11 tecnologías por carril    */
 /* -------------------------------------------------------------------------- */
 const CARRILES_STACK: ReadonlyArray<{
   titulo: string;
@@ -58,7 +58,6 @@ const CARRILES_STACK: ReadonlyArray<{
     items: [
       { id: 'drizzle', nombre: 'D1 + Drizzle ORM', version: '10 tablas' },
       { id: 'betterauth', nombre: 'Better Auth + JWT', version: 'RBAC' },
-      { id: 'python', nombre: 'Python Cliente', version: 'zeep' },
       { id: 'vitest', nombre: 'Vitest Suite', version: '93 pass' },
     ],
   },
@@ -104,7 +103,7 @@ export function StackConstellationMap({ compact = false }: VisualProps): JSX.Ele
 export function LiveTopologyCanvas({ compact = false }: VisualProps): JSX.Element {
   const reduce = useReducedMotion();
   const nodos: ReadonlyArray<{ icono: TechIconId; titulo: string; sub: string; badge: string }> = [
-    { icono: 'python', titulo: 'Clientes', sub: 'Web / Python', badge: 'HTTPS' },
+    { icono: 'astro', titulo: 'Panel Web & API', sub: 'SSR + Consumidores', badge: 'HTTPS' },
     { icono: 'cloudflare', titulo: 'Worker Edge', sub: 'src/worker.ts', badge: '14 ms' },
     { icono: 'betterauth', titulo: 'Middleware', sub: 'JWT + RBAC', badge: 'RA3' },
     { icono: 'soap', titulo: 'REST / SOAP', sub: 'Fachada + Zod', badge: 'SOA' },

@@ -206,64 +206,6 @@ export function IsometricSecurityShield({ className }: AssetProps): JSX.Element 
 }
 
 /**
- * Puente isométrico de interoperabilidad entre Python (requests+zeep) y Cloudflare Edge.
- */
-export function IsometricPolyglotBridge({ className }: AssetProps): JSX.Element {
-  return (
-    <svg
-      viewBox="0 0 320 170"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Bloque izquierdo: Python */}
-      <path d="M64 96 L116 120 L64 144 L12 120 Z" className="fill-deck-ice-strong" />
-      <rect x="28" y="42" width="72" height="58" rx="12" className="fill-deck-ink" />
-      <text x="64" y="68" textAnchor="middle" className="fill-deck-sky font-mono text-[11px] font-bold">
-        PYTHON
-      </text>
-      <text x="64" y="84" textAnchor="middle" className="fill-deck-white/80 font-mono text-[9px]">
-        requests+zeep
-      </text>
-
-      {/* Arco de comunicación REST / SOAP */}
-      <path
-        d="M104 62 Q160 20 216 62"
-        className="stroke-deck-cobalt"
-        strokeWidth="3"
-        strokeDasharray="5 5"
-        fill="none"
-      />
-      <path
-        d="M104 82 Q160 122 216 82"
-        className="stroke-deck-pop"
-        strokeWidth="3"
-        fill="none"
-      />
-      <rect x="132" y="24" width="56" height="20" rx="10" className="fill-deck-cobalt" />
-      <text x="160" y="38" textAnchor="middle" className="fill-deck-white font-mono text-[9px] font-bold">
-        JWT+JSON
-      </text>
-      <rect x="132" y="96" width="56" height="20" rx="10" className="fill-deck-pop" />
-      <text x="160" y="110" textAnchor="middle" className="fill-deck-white font-mono text-[9px] font-bold">
-        SOAP/WSDL
-      </text>
-
-      {/* Bloque derecho: Edge Worker */}
-      <path d="M256 96 L308 120 L256 144 L204 120 Z" className="fill-deck-ice-strong" />
-      <rect x="220" y="42" width="72" height="58" rx="12" className="fill-deck-cobalt" />
-      <text x="256" y="68" textAnchor="middle" className="fill-deck-white font-mono text-[11px] font-bold">
-        WORKER
-      </text>
-      <text x="256" y="84" textAnchor="middle" className="fill-deck-ice font-mono text-[9px]">
-        REST + SOAP
-      </text>
-    </svg>
-  );
-}
-
-/**
  * Representación animada de los bindings reales de Cloudflare en wrangler.jsonc:
  * Worker central (src/worker.ts) conectado a DB (D1), SESSION (KV) y BUCKET_MULTIMEDIA (R2).
  */

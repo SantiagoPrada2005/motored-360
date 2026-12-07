@@ -77,7 +77,7 @@ export function PyramidCoverageChart({ compact = false }: DiagramProps): JSX.Ele
 export function StaircaseArchitectureChart(): JSX.Element {
   const reduce = useReducedMotion();
   const peldanos = [
-    { paso: 'Capa 1', nombre: 'Clientes', detalle: 'Web / Python', icono: 'python' as const, h: 'h-18', tono: 'bg-deck-ice-strong text-deck-ink' },
+    { paso: 'Capa 1', nombre: 'App Web', detalle: 'SSR + Islas', icono: 'astro' as const, h: 'h-18', tono: 'bg-deck-ice-strong text-deck-ink' },
     { paso: 'Capa 2', nombre: 'Guardia', detalle: 'JWT + RBAC', icono: 'betterauth' as const, h: 'h-24', tono: 'bg-deck-sky/35 text-deck-ink' },
     { paso: 'Capa 3', nombre: 'SOA', detalle: 'REST + SOAP', icono: 'soap' as const, h: 'h-32', tono: 'bg-deck-cobalt text-deck-white' },
     { paso: 'Capa 4', nombre: 'Edge D1', detalle: 'D1 + KV + R2', icono: 'cloudflare' as const, h: 'h-40', tono: 'bg-deck-cobalt-deep text-deck-white' },
