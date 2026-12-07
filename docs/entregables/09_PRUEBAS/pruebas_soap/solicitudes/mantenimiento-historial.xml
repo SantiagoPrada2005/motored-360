@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:ConsultarHistorial xmlns:m="http://motored360.local/soap/mantenimiento">
+      <m:clienteId>CLI-1001</m:clienteId>
+    </m:ConsultarHistorial>
+  </soap:Body>
+</soap:Envelope>

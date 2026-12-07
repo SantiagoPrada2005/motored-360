@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:AnularVenta xmlns:m="http://motored360.local/soap/ventas">
+      <m:id>VNT-2026-001</m:id>
+    </m:AnularVenta>
+  </soap:Body>
+</soap:Envelope>

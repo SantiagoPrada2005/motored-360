@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:RegistrarVenta xmlns:m="http://motored360.local/soap/ventas">
+      <m:clienteId>CLI-1001</m:clienteId>
+      <m:detalles>
+        <m:item>
+          <m:motocicletaId>MOTO-003</m:motocicletaId>
+          <m:cantidad>1</m:cantidad>
+        </m:item>
+      </m:detalles>
+    </m:RegistrarVenta>
+  </soap:Body>
+</soap:Envelope>

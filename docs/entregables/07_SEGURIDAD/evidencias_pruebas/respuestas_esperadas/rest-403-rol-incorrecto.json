@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "No tienes permisos para realizar esta operación.",
+  "codigo": "SIN_PERMISO"
+}

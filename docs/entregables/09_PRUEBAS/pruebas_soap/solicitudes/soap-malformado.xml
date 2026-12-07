@@ -1,0 +1,4 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:RegistrarVenta xmlns:m="http://motored360.local/soap/ventas">
+      <m:clienteId>CLI-1001</m:clienteId>
