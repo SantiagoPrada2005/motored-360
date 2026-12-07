@@ -1,4 +1,7 @@
+import type { TechIconId } from './assets/TechBrandIcons';
+
 export type CategoriaStack = 'edge' | 'frontend' | 'servicios' | 'datos' | 'calidad';
+export type BloqueSlide = 'arquitectura' | 'stack' | 'diagramas' | 'seguridad';
 
 export interface TecnologiaStack {
   id: string;
@@ -36,6 +39,254 @@ export interface MetricaBar {
   alturaPorcentaje: number;
   detalle: string;
 }
+
+export interface SlideMeta {
+  numero: string;
+  id: string;
+  categoria: string;
+  bloque: BloqueSlide;
+  titulo: string;
+  resumen: string;
+  notaOrador: string;
+  tagsStack: readonly TechIconId[];
+}
+
+export const BLOQUES_FILTRO: ReadonlyArray<{ id: 'todas' | BloqueSlide; label: string }> = [
+  { id: 'todas', label: 'Todas (18)' },
+  { id: 'arquitectura', label: 'Arquitectura' },
+  { id: 'stack', label: 'Stack' },
+  { id: 'diagramas', label: 'Diagramas' },
+  { id: 'seguridad', label: 'Seguridad & QA' },
+];
+
+export interface EntidadEr {
+  nombre: string;
+  grupo: 'Dominio' | 'Seguridad';
+  pk: string;
+  camposClave: readonly string[];
+  relacion: string;
+}
+
+export interface PasoSecuencia {
+  desde: string;
+  hacia: string;
+  mensaje: string;
+  tipo: 'sync' | 'async' | 'alt';
+}
+
+export interface FilaRbac {
+  permiso: string;
+  admin: boolean;
+  vendedor: boolean;
+  tecnico: boolean;
+}
+
+export interface EntregableItem {
+  codigo: string;
+  carpeta: string;
+  contenido: string;
+}
+
+export const INDICE_DIAPOSITIVAS: readonly SlideMeta[] = [
+  {
+    numero: '01',
+    id: 'slide-01',
+    categoria: 'Portada',
+    bloque: 'arquitectura',
+    titulo: 'MOTORED 360 · Stack y Arquitectura',
+    resumen: 'Plataforma interoperable comercial y posventa en el Edge.',
+    notaOrador:
+      'Presenta el objetivo del proyecto: unificar procesos comerciales y posventa de motocicletas con REST, SOAP y seguridad RBAC sobre Cloudflare Workers.',
+    tagsStack: ['cloudflare', 'astro', 'react', 'drizzle'],
+  },
+  {
+    numero: '02',
+    id: 'slide-02',
+    categoria: 'Agenda',
+    bloque: 'arquitectura',
+    titulo: 'Contenido de la Exposición',
+    resumen: 'Recorrido por stack visual, arquitectura, diagramas, seguridad y QA.',
+    notaOrador:
+      'Puedes hacer clic en cualquiera de los 18 bloques para saltar directo a un tema o avanzar con las flechas del teclado.',
+    tagsStack: ['astro', 'typescript'],
+  },
+  {
+    numero: '03',
+    id: 'slide-03',
+    categoria: 'Stack Visual',
+    bloque: 'stack',
+    titulo: 'Mapa Visual del Stack Completo',
+    resumen: 'Las 12 tecnologías conectadas por carril operativo.',
+    notaOrador:
+      'Muestra de un vistazo todo el stack: Cloudflare + TypeScript en el Edge, Astro 7 + React 19 + Tailwind v4 en UI, REST/SOAP + Zod v4 en servicios, y D1 + Better Auth + Python + Vitest.',
+    tagsStack: ['cloudflare', 'astro', 'react', 'tailwind', 'drizzle', 'zod'],
+  },
+  {
+    numero: '04',
+    id: 'slide-04',
+    categoria: 'Topología',
+    bloque: 'arquitectura',
+    titulo: 'Visión General y Flujo en Vivo',
+    resumen: 'Núcleo SOA ejecutado globalmente con Astro 7 y Cloudflare Workers.',
+    notaOrador:
+      'Destaca que toda petición atraviesa el Worker Edge y el Middleware de seguridad antes de llegar a REST, SOAP y D1 en producción (motored360.innovaweb.pro).',
+    tagsStack: ['cloudflare', 'betterauth', 'rest', 'soap', 'drizzle'],
+  },
+  {
+    numero: '05',
+    id: 'slide-05',
+    categoria: 'Diagnóstico',
+    bloque: 'arquitectura',
+    titulo: 'El Problema y la Solución SOA',
+    resumen: 'De silos desconectados a un ecosistema integrado REST + SOAP.',
+    notaOrador:
+      'Explica los 3 dolores típicos de concesionarios (silos, falta de contratos, trazabilidad nula) y cómo la arquitectura híbrida los resuelve.',
+    tagsStack: ['rest', 'soap', 'drizzle'],
+  },
+  {
+    numero: '06',
+    id: 'slide-06',
+    categoria: 'Infraestructura',
+    bloque: 'stack',
+    titulo: 'Bindings Cloudflare Edge (wrangler.jsonc)',
+    resumen: 'Worker central conectado a D1 SQLite, sesiones KV y bucket R2.',
+    notaOrador:
+      'Explica los 3 bindings reales declarados en wrangler.jsonc: env.DB (D1), env.SESSION (KV) y env.BUCKET_MULTIMEDIA (R2), importados vía cloudflare:workers.',
+    tagsStack: ['cloudflare', 'drizzle', 'typescript'],
+  },
+  {
+    numero: '07',
+    id: 'slide-07',
+    categoria: 'Cobertura',
+    bloque: 'arquitectura',
+    titulo: 'Alcance y Cobertura del Sistema',
+    resumen: '5 módulos, 10 tablas D1 y 164 casos en matriz de pruebas.',
+    notaOrador:
+      'La pirámide muestra cómo 5 módulos de negocio se apoyan en 10 tablas relacionales y se validan con 164 casos documentados.',
+    tagsStack: ['rest', 'soap', 'vitest'],
+  },
+  {
+    numero: '08',
+    id: 'slide-08',
+    categoria: 'Capas',
+    bloque: 'arquitectura',
+    titulo: 'Arquitectura Escalonada en el Edge',
+    resumen: '4 niveles de desacoplamiento sin servidores tradicionales.',
+    notaOrador:
+      'Recorre de izquierda a derecha: Clientes -> Guardia JWT/RBAC -> Servicios REST/SOAP -> Persistencia D1, KV y R2.',
+    tagsStack: ['python', 'betterauth', 'soap', 'cloudflare'],
+  },
+  {
+    numero: '09',
+    id: 'slide-09',
+    categoria: 'Frontend',
+    bloque: 'stack',
+    titulo: 'Arquitectura de Islas: Astro 7 + React 19',
+    resumen: 'HTML estático SSR (0 KB JS) e hidratación selectiva de islas.',
+    notaOrador:
+      'Usa el interruptor interactivo para mostrar qué partes son HTML estático de Astro 7 y qué bloques se hidratan como islas React 19 con Tailwind v4.',
+    tagsStack: ['astro', 'react', 'tailwind'],
+  },
+  {
+    numero: '10',
+    id: 'slide-10',
+    categoria: 'Contratos',
+    bloque: 'stack',
+    titulo: 'Pipeline XML ↔ Zod v4 ↔ Adaptador',
+    resumen: 'Validación estricta en frontera y conversión XML/TypeScript.',
+    notaOrador:
+      'Explica cómo el sobre XML entra por /api/soap/ventas, pasa por los esquemas Zod v4, se adapta a tipos TS y ejecuta db.batch() en D1.',
+    tagsStack: ['soap', 'zod', 'typescript', 'drizzle'],
+  },
+  {
+    numero: '11',
+    id: 'slide-11',
+    categoria: 'Secuencia',
+    bloque: 'diagramas',
+    titulo: 'Simulador de Secuencia y Saga: RegistrarVenta',
+    resumen: 'Alterna entre flujo exitoso y reversión automática ante fallos.',
+    notaOrador:
+      'Haz clic en "Simular Fallo Saga" para demostrar cómo el Orquestador cancela citas, anula la venta devolviendo stock y emite soap:Fault.',
+    tagsStack: ['soap', 'drizzle', 'typescript'],
+  },
+  {
+    numero: '12',
+    id: 'slide-12',
+    categoria: 'Datos',
+    bloque: 'diagramas',
+    titulo: 'Modelo Entidad-Relación Interactivo (D1)',
+    resumen: '10 tablas tipadas como fuente única de verdad en SQLite Edge.',
+    notaOrador:
+      'Haz clic en cualquier tabla (ej. ventas o motocicletas) para resaltar sus relaciones 1:N, claves PK/FK y el bloque Better Auth.',
+    tagsStack: ['drizzle', 'typescript', 'betterauth'],
+  },
+  {
+    numero: '13',
+    id: 'slide-13',
+    categoria: 'Protocolos',
+    bloque: 'diagramas',
+    titulo: 'Estrategia REST vs SOAP vs Astro Actions',
+    resumen: 'Cuándo usamos JSON ágil, XML/WSDL formal o RPC interno.',
+    notaOrador:
+      'El cuadrante justifica por qué Inventario/Clientes van en REST, Ventas/Taller en SOAP con WSDL y el panel interno con Actions.',
+    tagsStack: ['rest', 'soap', 'astro', 'betterauth'],
+  },
+  {
+    numero: '14',
+    id: 'slide-14',
+    categoria: 'Seguridad',
+    bloque: 'seguridad',
+    titulo: 'Seguridad RA3 y Simulador RBAC en Vivo',
+    resumen: '10 permisos granulares sobre 3 roles (admin, vendedor, técnico).',
+    notaOrador:
+      'Cambia de rol en vivo para comprobar qué rutas responden 200 OK y cuáles devuelven 403 SIN_PERMISO según src/lib/security/rbac.ts.',
+    tagsStack: ['betterauth', 'zod', 'rest', 'soap'],
+  },
+  {
+    numero: '15',
+    id: 'slide-15',
+    categoria: 'Interoperabilidad',
+    bloque: 'stack',
+    titulo: 'Cliente Políglota en Python (requests + zeep)',
+    resumen: 'Consumo real de REST JSON y contratos WSDL desde otro lenguaje.',
+    notaOrador:
+      'Prueba real de interoperabilidad SOA: main.py autentica por JWT y opera los servicios del Worker desde Python.',
+    tagsStack: ['python', 'rest', 'soap', 'cloudflare'],
+  },
+  {
+    numero: '16',
+    id: 'slide-16',
+    categoria: 'Calidad',
+    bloque: 'seguridad',
+    titulo: 'Pruebas Automatizadas y Diagnóstico',
+    resumen: '93 tests Vitest en 9 suites + 0 errores en astro check.',
+    notaOrador:
+      'Todas las suites automatizadas pasan (55 dominio, 22 seguridad, 8 SOAP, 8 Postman) más 71 casos manuales definidos.',
+    tagsStack: ['vitest', 'typescript', 'astro'],
+  },
+  {
+    numero: '17',
+    id: 'slide-17',
+    categoria: 'Entregables',
+    bloque: 'seguridad',
+    titulo: 'Mapa de los 10 Entregables Académicos',
+    resumen: 'Trazabilidad completa desde 01_ANALISIS hasta 10_BITACORA.',
+    notaOrador:
+      'Cada carpeta en docs/entregables/ documenta su contraparte real implementada en src/.',
+    tagsStack: ['typescript', 'drizzle'],
+  },
+  {
+    numero: '18',
+    id: 'slide-18',
+    categoria: 'Cierre',
+    bloque: 'arquitectura',
+    titulo: 'Demo en Vivo y Enlaces de Producción',
+    resumen: 'Explora los endpoints REST, contratos WSDL y paneles operativos.',
+    notaOrador:
+      'Cierra invitando a probar /#explorador, /api/rest/health o los contratos ?wsdl directamente en producción.',
+    tagsStack: ['cloudflare', 'rest', 'soap', 'astro'],
+  },
+];
 
 export const PILARES_TECNICOS = [
   {
@@ -150,6 +401,119 @@ export const MODULOS_SISTEMA: readonly ModuloSistema[] = [
     operaciones: 'AgendarCita, RegistrarServicio, ActualizarEstado y ConsultarHistorial.',
     roles: 'Acceso: admin y técnico',
   },
+];
+
+export const ENTIDADES_ER: readonly EntidadEr[] = [
+  {
+    nombre: 'motocicletas',
+    grupo: 'Dominio',
+    pk: 'id',
+    camposClave: ['marca', 'modelo', 'cilindraje', 'precio', 'existencias', 'estado'],
+    relacion: '1:N → detalle_venta, citas, mantenimientos',
+  },
+  {
+    nombre: 'clientes',
+    grupo: 'Dominio',
+    pk: 'id',
+    camposClave: ['nombre', 'identificacion (UK)', 'correo', 'telefono'],
+    relacion: '1:N → ventas, citas',
+  },
+  {
+    nombre: 'ventas',
+    grupo: 'Dominio',
+    pk: 'id',
+    camposClave: ['cliente_id (FK)', 'vendedor_id (FK)', 'fecha', 'estado', 'total'],
+    relacion: '1:N → detalle_venta (cascade)',
+  },
+  {
+    nombre: 'detalle_venta',
+    grupo: 'Dominio',
+    pk: 'id',
+    camposClave: ['venta_id (FK)', 'motocicleta_id (FK)', 'cantidad', 'subtotal'],
+    relacion: 'N:1 ← ventas / motocicletas',
+  },
+  {
+    nombre: 'citas + mantenimientos',
+    grupo: 'Dominio',
+    pk: 'id',
+    camposClave: ['cliente_id', 'motocicleta_id', 'tecnico_id', 'servicio', 'estado'],
+    relacion: 'citas 1:N → mantenimientos',
+  },
+  {
+    nombre: 'user, session, account, verification',
+    grupo: 'Seguridad',
+    pk: 'id',
+    camposClave: ['email (UK)', 'rol (enum)', 'token (UK)', 'expires_at'],
+    relacion: 'Better Auth + Drizzle SQLite Adapter',
+  },
+];
+
+export const PASOS_SECUENCIA_VENTA: readonly PasoSecuencia[] = [
+  {
+    desde: 'Cliente SOAP',
+    hacia: '/api/soap/ventas',
+    mensaje: '1. POST RegistrarVenta (XML + Bearer JWT)',
+    tipo: 'sync',
+  },
+  {
+    desde: '/api/soap/ventas',
+    hacia: 'Zod + Adaptador',
+    mensaje: '2. Validar rol, sobre SOAP y esquema Zod v4',
+    tipo: 'sync',
+  },
+  {
+    desde: 'Zod + Adaptador',
+    hacia: 'Fachada / Orquestador',
+    mensaje: '3. registrarVenta(clienteId, items, vendedorId)',
+    tipo: 'sync',
+  },
+  {
+    desde: 'Fachada / Orquestador',
+    hacia: 'Ventas + D1',
+    mensaje: '4. Validar stock y descontar en db.batch() atómico',
+    tipo: 'sync',
+  },
+  {
+    desde: 'Fachada / Orquestador',
+    hacia: 'Mantenimiento',
+    mensaje: '5. Agendar cita de alistamiento (+7 días)',
+    tipo: 'async',
+  },
+  {
+    desde: 'Si falla un paso (alt)',
+    hacia: 'Compensación Saga',
+    mensaje: '6. Cancelar citas + Anular venta (devuelve stock) + soap:Fault',
+    tipo: 'alt',
+  },
+];
+
+export const MATRIZ_RBAC: readonly FilaRbac[] = [
+  { permiso: 'usuarios:leer / escribir', admin: true, vendedor: false, tecnico: false },
+  { permiso: 'inventario:leer', admin: true, vendedor: true, tecnico: true },
+  { permiso: 'inventario:escribir', admin: true, vendedor: false, tecnico: false },
+  { permiso: 'clientes:leer / escribir', admin: true, vendedor: true, tecnico: false },
+  { permiso: 'ventas:leer / escribir', admin: true, vendedor: true, tecnico: false },
+  { permiso: 'mantenimiento:leer / escribir', admin: true, vendedor: false, tecnico: true },
+];
+
+export const DESGLOSE_PRUEBAS = [
+  { suite: 'Dominio (services)', cantidad: 55, porcentaje: 100, estado: 'PASS' },
+  { suite: 'Seguridad (entradas + RBAC)', cantidad: 22, porcentaje: 40, estado: 'PASS' },
+  { suite: 'SOAP (adaptador + respuestas)', cantidad: 8, porcentaje: 18, estado: 'PASS' },
+  { suite: 'Colección Postman (estructura)', cantidad: 8, porcentaje: 18, estado: 'PASS' },
+] as const;
+
+export const ENTREGABLES_PROYECTO: readonly EntregableItem[] = [
+  { codigo: '01', carpeta: '01_ANALISIS', contenido: 'Problema, RF/RNF, casos de uso y SOA' },
+  { codigo: '02', carpeta: '02_DISENO', contenido: 'Modelo ER, diccionario y diagramas de secuencia' },
+  { codigo: '03', carpeta: '03_BASE_DATOS', contenido: 'DDL motored360.sql y datos de prueba' },
+  { codigo: '04', carpeta: '04_API_REST', contenido: 'Contratos JSON para motos, clientes y auth' },
+  { codigo: '05', carpeta: '05_API_SOAP', contenido: 'WSDL ventas/mantenimiento y ejemplos XML' },
+  { codigo: '06', carpeta: '06_APLICACION_CLIENTE', contenido: 'Cliente Python (requests + zeep)' },
+  { codigo: '07', carpeta: '07_SEGURIDAD', contenido: 'Matriz RBAC, riesgos y evidencias' },
+  { codigo: '08', carpeta: '08_INTEGRACION', contenido: 'Fachada, Adaptador y Orquestación Saga' },
+  { codigo: '09', carpeta: '09_PRUEBAS', contenido: 'Colección Postman y 164 casos en matriz' },
+  { codigo: '10', carpeta: '10_BITACORA', contenido: 'Seguimiento, actas y evaluación' },
 ];
 
 export const TABLAS_MODELO_D1 = [

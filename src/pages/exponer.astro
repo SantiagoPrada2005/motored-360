@@ -1,22 +1,18 @@
 ---
 import LayoutExponer from '@/layouts/LayoutExponer.astro';
-import DeckSlidesTop from '@/components/exponer/DeckSlidesTop';
-import DeckSlidesMiddle from '@/components/exponer/DeckSlidesMiddle';
+import DeckPresentationIsland from '@/components/exponer/DeckPresentationIsland';
 import StackExplorerIsland from '@/components/exponer/StackExplorerIsland';
-import DeckSlidesBottom from '@/components/exponer/DeckSlidesBottom';
 import PresenterModeIsland from '@/components/exponer/PresenterModeIsland';
 ---
 
 <LayoutExponer
   title="Exposición del Proyecto y Stack · MOTORED 360"
-  description="Presentación visual e interactiva del stack completo de MOTORED 360: Cloudflare Workers, Astro 7, React 19, Tailwind CSS v4, D1 + Drizzle ORM, Better Auth, REST, SOAP/WSDL y cliente Python."
+  description="Presentación visual interactiva de 18 diapositivas con emblemas del stack, assets isométricos animados, simuladores en vivo y explorador completo de MOTORED 360."
 >
   <PresenterModeIsland slot="acciones-barra" client:load />
 
-  <div class="flex flex-col gap-6">
-    <DeckSlidesTop client:load />
-    <DeckSlidesMiddle client:visible />
+  <div class="flex flex-col gap-8">
+    <DeckPresentationIsland client:load />
     <StackExplorerIsland client:visible />
-    <DeckSlidesBottom client:visible />
   </div>
 </LayoutExponer>

@@ -27,10 +27,14 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-deck-display: "Barlow Condensed", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Paleta editorial del deck (/exponer): Cobalt Royal + Warm Cream + Slate Canvas */
-  --color-deck-canvas: #dce2ee;
+  /* Paleta editorial del deck (/exponer): IR Deck White + Cobalt + Ice Blue */
+  --color-deck-canvas: #dfe6f2;
+  --color-deck-white: #ffffff;
+  --color-deck-ice: #eef4ff;
+  --color-deck-ice-strong: #dbe7fe;
   --color-deck-cobalt: #1652f0;
-  --color-deck-cobalt-deep: #0e3ec4;
+  --color-deck-cobalt-deep: #0d3ab8;
+  --color-deck-sky: #38bdf8;
   --color-deck-cream: #f5ebd6;
   --color-deck-cream-soft: #faf4e6;
   --color-deck-ink: #0f172a;
@@ -38,9 +42,8 @@
   --color-deck-pop: #ec1c79;
   --color-deck-concrete: #64748b;
   --color-deck-concrete-dark: #334155;
-  --color-deck-white: #ffffff;
   --color-deck-border: rgba(15, 23, 42, 0.1);
-  --color-deck-border-light: rgba(245, 235, 214, 0.24);
+  --color-deck-border-light: rgba(255, 255, 255, 0.24);
 
   --radius-card: 16px;
   --radius-deck: 20px;
