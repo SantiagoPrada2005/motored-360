@@ -9,8 +9,10 @@ import {
   FileCode2,
   Globe,
   Lock,
+  RotateCcw,
   ShieldCheck,
   Sparkles,
+  XCircle,
   Zap,
 } from 'lucide-react';
 import { TechBrandIcon } from '../assets/TechBrandIcons';
@@ -314,6 +316,7 @@ export function EdgeConceptDeepDive(): JSX.Element {
 export function DrizzleWorkflowDeepDive(): JSX.Element {
   const reduce = useReducedMotion();
   const [simularCambio, setSimularCambio] = useState(false);
+  const [ciclo, setCiclo] = useState(0);
 
   return (
     <div className="flex flex-col gap-4">
@@ -333,134 +336,268 @@ export function DrizzleWorkflowDeepDive(): JSX.Element {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setSimularCambio((prev) => !prev)}
-          className={clsx(
-            'inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors',
-            simularCambio
-              ? 'bg-deck-pop text-deck-white'
-              : 'bg-deck-cobalt text-deck-white hover:bg-deck-cobalt-deep',
-          )}
-        >
-          {simularCambio ? (
-            <>
-              <AlertTriangle className="size-3.5" aria-hidden="true" />
-              Simulando cambio de columna
-            </>
-          ) : (
-            <>
-              <Sparkles className="size-3.5" aria-hidden="true" />
-              Simular cambio en Schema
-            </>
-          )}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setCiclo((prev) => prev + 1)}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-deck-cobalt/25 bg-deck-white px-3.5 text-xs font-bold text-deck-cobalt shadow-xs transition-colors hover:bg-deck-ice"
+          >
+            <RotateCcw className="size-3.5" aria-hidden="true" />
+            Reproducir Propagación
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSimularCambio((prev) => !prev);
+              setCiclo((prev) => prev + 1);
+            }}
+            className={clsx(
+              'inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors',
+              simularCambio
+                ? 'bg-deck-pop text-deck-white'
+                : 'bg-deck-cobalt text-deck-white hover:bg-deck-cobalt-deep',
+            )}
+          >
+            {simularCambio ? (
+              <>
+                <AlertTriangle className="size-3.5" aria-hidden="true" />
+                Simulando cambio de columna
+              </>
+            ) : (
+              <>
+                <Sparkles className="size-3.5" aria-hidden="true" />
+                Simular cambio en Schema
+              </>
+            )}
+          </button>
+        </div>
       </div>
 
-      {/* Flujo SVG de 4 estaciones */}
-      <div className="overflow-hidden rounded-2xl border border-deck-ice-strong bg-deck-ice/60 p-4">
-        <svg viewBox="0 0 920 225" className="h-auto w-full" role="img" aria-label="Flujo de trabajo Drizzle ORM desde schema hasta Zod v4">
-          <path
-            d="M190 112 H735"
-            className={simularCambio ? 'stroke-deck-pop' : 'stroke-deck-cobalt/40'}
-            strokeWidth="4"
-            strokeDasharray="6 5"
-          />
-          {!reduce && (
-            <motion.circle
-              r="6"
-              className={simularCambio ? 'fill-deck-pop' : 'fill-deck-cobalt'}
-              animate={{ cx: [190, 735], cy: [112, 112] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-            />
-          )}
+      {/* Comparativa animada: Tipos Manuales vs Tipos Inferidos Schema-First */}
+      <div key={ciclo} className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* Enfoque Convencional: Tipos Manuales Duplicados */}
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-deck-pop/30 bg-deck-ice/70 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-deck-display text-xl font-black text-deck-ink uppercase">
+                Enfoque Convencional · Tipos Manuales Duplicados
+              </span>
+              <span className="rounded-full bg-deck-pop/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-deck-pop">
+                {simularCambio ? 'Desfase silencioso' : '3 copias separadas'}
+              </span>
+            </div>
 
-          {[
-            {
-              x: 18,
-              paso: '1. PLANO MAESTRO',
-              titulo: 'src/db/schema/',
-              sub: 'sqliteTable() en TS',
-              pie: simularCambio ? 'Cambio en existencias!' : 'Fuente única de verdad',
-              bg: 'fill-deck-cobalt',
-              tag: 'fill-deck-sky',
-            },
-            {
-              x: 245,
-              paso: '2. MIGRACIÓN SQL',
-              titulo: 'drizzle-kit',
-              sub: '0000_modelo_inicial.sql',
-              pie: 'pnpm db:migrate:remote',
-              bg: 'fill-deck-white',
-              tag: 'fill-deck-cobalt',
-            },
-            {
-              x: 472,
-              paso: '3. TIPADO VIVO',
-              titulo: '$inferSelect',
-              sub: 'Cero interfaces duplicadas',
-              pie: simularCambio ? 'TS avisa en services/!' : 'Autocompletado total',
-              bg: simularCambio ? 'fill-deck-pop' : 'fill-deck-ink',
-              tag: 'fill-deck-sky',
-            },
-            {
-              x: 700,
-              paso: '4. PUENTE ZOD V4',
-              titulo: 'z.enum(ROLES)',
-              sub: 'ESTADOS_MOTOCICLETA',
-              pie: simularCambio ? 'Frontera protegida!' : 'REST · SOAP · Actions',
-              bg: 'fill-deck-cobalt-deep',
-              tag: 'fill-deck-sky',
-            },
-          ].map((est) => (
-            <g key={est.paso}>
-              <rect
-                x={est.x}
-                y="34"
-                width="202"
-                height="156"
-                rx="16"
-                className={`${est.bg} stroke-deck-ice-strong`}
-                strokeWidth="2"
-              />
-              <text x={est.x + 101} y="66" textAnchor="middle" className={`${est.tag} font-mono text-[10px] font-bold`}>
-                {est.paso}
-              </text>
-              <text
-                x={est.x + 101}
-                y="104"
-                textAnchor="middle"
-                className={`${est.bg === 'fill-deck-white' ? 'fill-deck-ink' : 'fill-deck-white'} font-deck-display text-[21px] font-black`}
-              >
-                {est.titulo}
-              </text>
-              <text
-                x={est.x + 101}
-                y="132"
-                textAnchor="middle"
-                className={`${est.bg === 'fill-deck-white' ? 'fill-deck-ink-muted' : 'fill-deck-ice'} font-mono text-[10px]`}
-              >
-                {est.sub}
-              </text>
-              <rect
-                x={est.x + 18}
-                y="148"
-                width="166"
-                height="24"
-                rx="7"
-                className={est.bg === 'fill-deck-white' ? 'fill-deck-ice' : 'fill-deck-white/15'}
-              />
-              <text
-                x={est.x + 101}
-                y="164"
-                textAnchor="middle"
-                className={`${est.bg === 'fill-deck-white' ? 'fill-deck-cobalt' : 'fill-deck-white'} font-mono text-[9px] font-bold`}
-              >
-                {est.pie}
-              </text>
-            </g>
-          ))}
-        </svg>
+            <div className="flex flex-col gap-2">
+              {[
+                {
+                  capa: '1. SQL tabla motocicletas',
+                  codigo: simularCambio
+                    ? 'ALTER TABLE motocicletas RENAME stock TO existencias'
+                    : 'CREATE TABLE motocicletas (stock INTEGER)',
+                  badge: simularCambio ? 'Columna cambió' : 'Fuente aislada',
+                  alerta: simularCambio,
+                  delay: 0.08,
+                },
+                {
+                  capa: '2. interface Moto {} manual',
+                  codigo: 'interface Moto { stock: number } // Nadie la actualizó',
+                  badge: simularCambio ? 'Compila sin avisar' : 'Copia manual',
+                  alerta: simularCambio,
+                  delay: 0.36,
+                },
+                {
+                  capa: '3. API / Formulario cliente',
+                  codigo: 'moto.stock + 1  // undefined + 1 = NaN en cliente',
+                  badge: simularCambio ? 'Falla en producción' : 'Riesgo latente',
+                  alerta: simularCambio,
+                  delay: 0.66,
+                },
+              ].map((capa) => (
+                <motion.div
+                  key={capa.capa}
+                  initial={reduce ? false : { opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.28, delay: reduce ? 0 : capa.delay }}
+                  className={clsx(
+                    'flex flex-col gap-1 rounded-xl border bg-deck-white p-3',
+                    capa.alerta ? 'border-deck-pop' : 'border-deck-pop/25',
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-deck-ink">
+                      <XCircle className="size-3.5 text-deck-pop" aria-hidden="true" />
+                      {capa.capa}
+                    </span>
+                    <span
+                      className={clsx(
+                        'rounded px-1.5 py-0.5 font-mono text-[9px] font-bold',
+                        capa.alerta
+                          ? 'bg-deck-pop text-deck-white'
+                          : 'bg-deck-pop/15 text-deck-pop',
+                      )}
+                    >
+                      {capa.badge}
+                    </span>
+                  </div>
+                  <code className="overflow-x-auto font-mono text-[10px] text-deck-ink-muted">
+                    {capa.codigo}
+                  </code>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* MOTORED 360: Tipos Inferidos Schema-First */}
+          <div className="flex flex-col justify-between gap-3 rounded-2xl bg-deck-cobalt p-4 text-deck-white">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-deck-display text-xl font-black uppercase">
+                MOTORED 360 · Tipos Inferidos Schema-First
+              </span>
+              <span className="rounded-full bg-deck-sky px-2.5 py-0.5 font-mono text-[10px] font-bold text-deck-ink">
+                1 fuente → Todo tipado
+              </span>
+            </div>
+
+            {/* Origen único: schema/motocicletas.ts */}
+            <motion.div
+              initial={reduce ? false : { opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0 : 0.25, delay: reduce ? 0 : 0.04 }}
+              className={clsx(
+                'rounded-xl border p-3',
+                simularCambio
+                  ? 'border-deck-pop bg-deck-pop/20'
+                  : 'border-deck-sky/50 bg-deck-cobalt-deep',
+              )}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <code className="font-mono text-[10px] font-bold text-deck-sky">
+                  src/db/schema/motocicletas.ts · sqliteTable()
+                </code>
+                <span
+                  className={clsx(
+                    'rounded-full px-2 py-0.5 font-mono text-[9px] font-bold',
+                    simularCambio
+                      ? 'bg-deck-pop text-deck-white'
+                      : 'bg-deck-white text-deck-cobalt',
+                  )}
+                >
+                  {simularCambio ? 'Cambio: existencias' : 'Fuente única'}
+                </span>
+              </div>
+              <p className="mt-1 font-mono text-[10px] text-deck-ice">
+                {simularCambio
+                  ? 'existencias: integer("existencias").notNull() → propaga al instante'
+                  : 'Define columnas, llaves foráneas y migración SQL en un solo archivo'}
+              </p>
+            </motion.div>
+
+            {/* Cascada animada hacia 3 capas conectadas */}
+            <div className="flex flex-col gap-1.5">
+              {[
+                {
+                  titulo: '1. Drizzle ORM ($inferSelect / $inferInsert)',
+                  detalle: simularCambio
+                    ? 'Infiere existencias: number automáticamente sin reescribir nada'
+                    : 'Cero interfaces manuales, cero any; SQL y TS siempre idénticos',
+                  badge: 'Auto-inferido',
+                  delay: 0.16,
+                },
+                {
+                  titulo: '2. Servicios (src/lib/services/)',
+                  detalle: simularCambio
+                    ? 'pnpm check señala exactamente dónde actualizar la lectura'
+                    : 'Tipado estricto y autocompletado inmediato en lógica de negocio',
+                  badge: simularCambio ? 'TS alerta ya' : 'Autocompletado',
+                  delay: 0.34,
+                },
+                {
+                  titulo: '3. Zod v4 + REST / SOAP / UI',
+                  detalle: 'z.enum(ESTADOS_MOTOCICLETA) y contratos alineados en frontera',
+                  badge: 'Cero desfase',
+                  delay: 0.52,
+                },
+              ].map((capa) => (
+                <motion.div
+                  key={capa.titulo}
+                  initial={reduce ? false : { opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: reduce ? 0 : 0.25, delay: reduce ? 0 : capa.delay }}
+                  className="flex items-center justify-between gap-2 rounded-lg bg-deck-cobalt-deep px-3 py-2 text-[11px]"
+                >
+                  <div className="min-w-0">
+                    <p className="inline-flex items-center gap-1.5 font-bold text-deck-sky">
+                      <CheckCircle2 className="size-3.5 shrink-0 text-deck-sky" aria-hidden="true" />
+                      {capa.titulo}
+                    </p>
+                    <p className="mt-0.5 text-deck-ice">{capa.detalle}</p>
+                  </div>
+                  <span
+                    className={clsx(
+                      'shrink-0 rounded px-1.5 py-0.5 font-mono text-[9px] font-bold',
+                      simularCambio && capa.badge === 'TS alerta ya'
+                        ? 'bg-deck-pop text-deck-white'
+                        : 'bg-deck-sky text-deck-ink',
+                    )}
+                  >
+                    {capa.badge}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Barra comparativa: Detección de Cambios en el Modelo de Datos */}
+        <div className="rounded-2xl border border-deck-ice-strong bg-deck-white p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] font-bold tracking-wider text-deck-cobalt uppercase">
+              Detección de Cambios en el Modelo de Datos
+            </span>
+            <span className="font-mono text-[10px] text-deck-ink-muted">
+              {simularCambio
+                ? 'Escenario activo: cambio de columna detectado antes de compilar'
+                : 'Un solo schema gobierna D1, servicios y UI'}
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-2.5">
+            <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[200px_1fr_165px]">
+              <span className="text-xs font-bold text-deck-cobalt">
+                MOTORED 360 (Tipos Inferidos)
+              </span>
+              <div className="h-3 overflow-hidden rounded-full bg-deck-ice">
+                <motion.div
+                  initial={reduce ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 0.16 }}
+                  transition={{ duration: reduce ? 0 : 0.4, ease: 'easeOut' }}
+                  className="h-full w-full origin-left rounded-full bg-deck-cobalt"
+                />
+              </div>
+              <span className="text-right font-mono text-[11px] font-bold text-deck-cobalt">
+                ~0.1 s · En editor / check
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 items-center gap-2 sm:grid-cols-[200px_1fr_165px]">
+              <span className="text-xs font-semibold text-deck-pop">
+                Convencional (Interfaces manuales)
+              </span>
+              <div className="h-3 overflow-hidden rounded-full bg-deck-ice">
+                <motion.div
+                  initial={reduce ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: reduce ? 0 : 1.5, ease: 'easeOut' }}
+                  className="h-full w-full origin-left rounded-full bg-deck-pop"
+                />
+              </div>
+              <span className="text-right font-mono text-[11px] font-bold text-deck-pop">
+                Fallo tardío en producción
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Resultado interactivo */}
