@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:RegistrarServicio xmlns:m="http://motored360.local/soap/mantenimiento">
+      <m:motocicletaId>MOTO-001</m:motocicletaId>
+      <m:servicio>Cambio de aceite</m:servicio>
+      <m:fecha>2026-06-01T10:00:00-05:00</m:fecha>
+      <m:citaId>CIT-2026-001</m:citaId>
+      <m:observaciones>Servicio asociado a la cita programada</m:observaciones>
+    </m:RegistrarServicio>
+  </soap:Body>
+</soap:Envelope>

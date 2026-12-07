@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:AgendarCita xmlns:m="http://motored360.local/soap/mantenimiento">
+      <m:clienteId>CLI-1001</m:clienteId>
+      <m:motocicletaId>MOTO-001</m:motocicletaId>
+      <m:fechaProgramada>2026-06-01T09:00:00-05:00</m:fechaProgramada>
+      <m:observaciones>Prueba Postman</m:observaciones>
+    </m:AgendarCita>
+  </soap:Body>
+</soap:Envelope>

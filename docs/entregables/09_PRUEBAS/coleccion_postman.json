@@ -1,0 +1,2669 @@
+{
+  "info": {
+    "_postman_id": "6f0c5f8e-4c2b-4a8f-9e57-5b7c9d1e2f30",
+    "name": "MOTORED 360 — REST + SOAP + Seguridad",
+    "description": "Colección de pruebas de la Fase 8. Cubre autenticación, CRUD REST, operaciones SOAP, WSDL y casos de seguridad (401, 403, 409, inyección SQL, XXE y Content-Type inválido). Ejecutar las carpetas en orden: primero Autenticación para obtener los tokens; luego los flujos de ventas y mantenimiento que dependen de los identificadores creados.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4321"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@motored360.local"
+    },
+    {
+      "key": "adminPassword",
+      "value": "Motored360!"
+    },
+    {
+      "key": "vendedorEmail",
+      "value": "vendedor@motored360.local"
+    },
+    {
+      "key": "vendedorPassword",
+      "value": "Motored360!"
+    },
+    {
+      "key": "tecnicoEmail",
+      "value": "tecnico@motored360.local"
+    },
+    {
+      "key": "tecnicoPassword",
+      "value": "Motored360!"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "vendedorToken",
+      "value": ""
+    },
+    {
+      "key": "tecnicoToken",
+      "value": ""
+    },
+    {
+      "key": "motoCreadaId",
+      "value": ""
+    },
+    {
+      "key": "clienteCreadoId",
+      "value": ""
+    },
+    {
+      "key": "usuarioCreadoId",
+      "value": ""
+    },
+    {
+      "key": "ventaSoapId",
+      "value": ""
+    },
+    {
+      "key": "citaSoapId",
+      "value": ""
+    },
+    {
+      "key": "clienteIdentificacion",
+      "value": "2000000001"
+    },
+    {
+      "key": "clienteCorreo",
+      "value": "cliente.postman@example.com"
+    },
+    {
+      "key": "usuarioCorreo",
+      "value": "usuario.postman@motored360.local"
+    },
+    {
+      "key": "usuarioPassword",
+      "value": "Motored360!"
+    }
+  ],
+  "item": [
+    {
+      "name": "REST · Autenticación",
+      "item": [
+        {
+          "name": "Login administrador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Entrega token Bearer', function () { pm.expect(json.ok).to.eql(true); pm.expect(json.token).to.be.a('string'); });",
+                  "pm.collectionVariables.set('adminToken', json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/auth",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"{{adminPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login vendedor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Entrega token Bearer', function () { pm.expect(json.ok).to.eql(true); pm.expect(json.token).to.be.a('string'); });",
+                  "pm.collectionVariables.set('vendedorToken', json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/auth",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{vendedorEmail}}\",\"password\":\"{{vendedorPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Login técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Entrega token Bearer', function () { pm.expect(json.ok).to.eql(true); pm.expect(json.token).to.be.a('string'); });",
+                  "pm.collectionVariables.set('tecnicoToken', json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/auth",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{tecnicoEmail}}\",\"password\":\"{{tecnicoPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Credenciales inválidas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Codigo CREDENCIALES_INVALIDAS', function () { pm.expect(pm.response.json().codigo).to.eql('CREDENCIALES_INVALIDAS'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/auth",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{adminEmail}}\",\"password\":\"Incorrecta123!\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Body de login inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('Informa datos inválidos', function () { const json = pm.response.json(); pm.expect(json.ok).to.eql(false); pm.expect(json).to.have.property('detalles'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/auth",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"no-es-un-correo\",\"password\":\"123\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "REST · Motocicletas",
+      "item": [
+        {
+          "name": "Listar motocicletas (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve un arreglo de datos', function () { const json = pm.response.json(); pm.expect(json.ok).to.eql(true); pm.expect(json.datos).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar motocicletas (vendedor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar motocicletas disponibles",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Solo devuelve disponibles con existencias', function () { const datos = pm.response.json().datos; pm.expect(datos.length).to.be.above(0); datos.forEach(function (moto) { pm.expect(moto.estado).to.eql('disponible'); pm.expect(moto.existencias).to.be.above(0); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas?disponible=true",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener motocicleta existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve la motocicleta solicitada', function () { pm.expect(pm.response.json().datos.id).to.eql('MOTO-001'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas/MOTO-001",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener motocicleta inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Codigo MOTOCICLETA_NO_ENCONTRADA', function () { pm.expect(pm.response.json().codigo).to.eql('MOTOCICLETA_NO_ENCONTRADA'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas/MOTO-999",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear motocicleta (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Registra la motocicleta', function () { pm.expect(json.ok).to.eql(true); pm.expect(json.datos.id).to.be.a('string'); });",
+                  "pm.collectionVariables.set('motoCreadaId', json.datos.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/motocicletas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marca\":\"KTM\",\"modelo\":\"Duke 200\",\"cilindraje\":200,\"anio\":2026,\"precio\":18000000,\"existencias\":2,\"estado\":\"disponible\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear motocicleta con rol vendedor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Codigo SIN_PERMISO', function () { pm.expect(pm.response.json().codigo).to.eql('SIN_PERMISO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/motocicletas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marca\":\"KTM\",\"modelo\":\"Duke 250\",\"cilindraje\":250,\"anio\":2026,\"precio\":21000000,\"existencias\":1,\"estado\":\"disponible\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear motocicleta con datos inválidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/motocicletas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"marca\":\"\",\"modelo\":\"\",\"cilindraje\":0,\"anio\":0,\"precio\":-1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar motocicleta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Aplica el cambio', function () { pm.expect(pm.response.json().datos.precio).to.eql(14900000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/motocicletas/MOTO-004",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"precio\":14900000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar motocicleta en uso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Codigo MOTOCICLETA_EN_USO', function () { pm.expect(pm.response.json().codigo).to.eql('MOTOCICLETA_EN_USO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas/MOTO-001",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar motocicleta creada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas/{{motoCreadaId}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar motocicletas sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Codigo NO_AUTENTICADO', function () { pm.expect(pm.response.json().codigo).to.eql('NO_AUTENTICADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas"
+          }
+        },
+        {
+          "name": "Listar motocicletas con token inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Codigo NO_AUTENTICADO', function () { pm.expect(pm.response.json().codigo).to.eql('NO_AUTENTICADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token.invalido.falso"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/motocicletas"
+          }
+        },
+        {
+          "name": "Inyección SQL en filtro de marca",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('El filtro no devuelve todo el inventario', function () { pm.expect(pm.response.json().datos).to.have.length(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas?marca='%20OR%201%3D1%20--",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "REST · Clientes",
+      "item": [
+        {
+          "name": "Listar clientes (vendedor)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve clientes', function () { pm.expect(pm.response.json().datos).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar clientes con rol técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Codigo SIN_PERMISO', function () { pm.expect(pm.response.json().codigo).to.eql('SIN_PERMISO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener cliente existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve el cliente solicitado', function () { pm.expect(pm.response.json().datos.id).to.eql('CLI-1001'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes/CLI-1001",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener cliente inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Codigo CLIENTE_NO_ENCONTRADO', function () { pm.expect(pm.response.json().codigo).to.eql('CLIENTE_NO_ENCONTRADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes/CLI-9999",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Registra el cliente', function () { pm.expect(json.ok).to.eql(true); pm.expect(json.datos.identificacion).to.eql(pm.collectionVariables.get('clienteIdentificacion')); });",
+                  "pm.collectionVariables.set('clienteCreadoId', json.datos.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Cliente Postman\",\"identificacion\":\"{{clienteIdentificacion}}\",\"correo\":\"{{clienteCorreo}}\",\"telefono\":\"3001239999\",\"direccion\":\"Calle 99 # 1-01\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear cliente con identificación duplicada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Codigo IDENTIFICACION_DUPLICADA', function () { pm.expect(pm.response.json().codigo).to.eql('IDENTIFICACION_DUPLICADA'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Cliente Duplicado\",\"identificacion\":\"1098765432\",\"correo\":\"duplicado@example.com\",\"telefono\":\"3001239998\",\"direccion\":null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Aplica el cambio', function () { pm.expect(pm.response.json().datos.telefono).to.eql('3111111111'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/clientes/CLI-1002",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"telefono\":\"3111111111\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar cliente en uso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Codigo CLIENTE_EN_USO', function () { pm.expect(pm.response.json().codigo).to.eql('CLIENTE_EN_USO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes/CLI-1001",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar cliente creado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes/{{clienteCreadoId}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar compras del cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve compras', function () { pm.expect(pm.response.json().datos).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes/CLI-1001/compras",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar compras de cliente inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('Codigo CLIENTE_NO_ENCONTRADO', function () { pm.expect(pm.response.json().codigo).to.eql('CLIENTE_NO_ENCONTRADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/clientes/CLI-9999/compras",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear cliente sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Codigo NO_AUTENTICADO', function () { pm.expect(pm.response.json().codigo).to.eql('NO_AUTENTICADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Sin Token\",\"identificacion\":\"2000000099\",\"correo\":\"sin.token@example.com\",\"telefono\":\"3001230000\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "REST · Usuarios",
+      "item": [
+        {
+          "name": "Listar usuarios (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve usuarios', function () { pm.expect(pm.response.json().datos).to.be.an('array'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/usuarios",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar usuarios con rol vendedor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Codigo SIN_PERMISO', function () { pm.expect(pm.response.json().codigo).to.eql('SIN_PERMISO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/usuarios",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Registra el usuario', function () { pm.expect(json.ok).to.eql(true); pm.expect(json.datos.id).to.be.a('string'); });",
+                  "pm.collectionVariables.set('usuarioCreadoId', json.datos.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Usuario Postman\",\"email\":\"{{usuarioCorreo}}\",\"password\":\"{{usuarioPassword}}\",\"rol\":\"vendedor\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear usuario con correo duplicado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Codigo CORREO_DUPLICADO', function () { pm.expect(pm.response.json().codigo).to.eql('CORREO_DUPLICADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Usuario Duplicado\",\"email\":\"admin@motored360.local\",\"password\":\"Motored360!\",\"rol\":\"vendedor\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Aplica el cambio', function () { pm.expect(pm.response.json().datos.name).to.eql('Usuario Postman Actualizado'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/usuarios/{{usuarioCreadoId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Usuario Postman Actualizado\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar usuario creado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 204', function () { pm.response.to.have.status(204); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/usuarios/{{usuarioCreadoId}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar usuario propio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Codigo OPERACION_NO_PERMITIDA', function () { pm.expect(pm.response.json().codigo).to.eql('OPERACION_NO_PERMITIDA'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/usuarios/USR-ADMIN-001",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cambiar el rol propio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Codigo OPERACION_NO_PERMITIDA', function () { pm.expect(pm.response.json().codigo).to.eql('OPERACION_NO_PERMITIDA'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/usuarios/USR-ADMIN-001",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rol\":\"vendedor\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "REST · Salud",
+      "item": [
+        {
+          "name": "Estado del API Gateway",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Reporta el servicio operativo', function () { const json = pm.response.json(); pm.expect(json.ok).to.eql(true); pm.expect(json.estado).to.eql('OPERATIVO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SOAP · Ventas",
+      "item": [
+        {
+          "name": "WSDL de ventas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Entrega el contrato WSDL', function () { pm.expect(pm.response.text()).to.include(\"<definitions\"); });",
+                  "pm.test('Content-Type XML', function () { pm.expect(pm.response.headers.get('content-type')).to.include('application/xml'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/soap/ventas?wsdl"
+          }
+        },
+        {
+          "name": "RegistrarVenta exitosa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve la venta registrada', function () { pm.expect(pm.response.text()).to.include(\"<m:RegistrarVentaResponse>\"); });",
+                  "pm.test('La venta queda confirmada', function () { pm.expect(pm.response.text()).to.include(\"<m:estado>confirmada</m:estado>\"); });",
+                  "const texto = pm.response.text();",
+                  "const coincidencia = texto.match(/<m:RegistrarVentaResponse><m:venta><m:id>([^<]+)<\\/m:id>/);",
+                  "pm.test('Devuelve el identificador de la venta', function () { pm.expect(coincidencia).to.not.be.null; });",
+                  "if (coincidencia) { pm.collectionVariables.set('ventaSoapId', coincidencia[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:clienteId>CLI-1001</m:clienteId><m:detalles><m:item><m:motocicletaId>MOTO-002</m:motocicletaId><m:cantidad>1</m:cantidad></m:item></m:detalles></m:RegistrarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "RegistrarVenta sin stock",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault MOTOCICLETA_NO_DISPONIBLE', function () { pm.expect(pm.response.text()).to.include('<m:codigo>MOTOCICLETA_NO_DISPONIBLE</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:clienteId>CLI-1001</m:clienteId><m:detalles><m:item><m:motocicletaId>MOTO-003</m:motocicletaId><m:cantidad>1</m:cantidad></m:item></m:detalles></m:RegistrarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ConsultarVenta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve la venta consultada', function () { pm.expect(pm.response.text()).to.include(\"<m:ConsultarVentaResponse>\"); });",
+                  "pm.test('Incluye el identificador solicitado', function () { pm.expect(pm.response.text()).to.include(\"<m:id>VNT-2026-001</m:id>\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:ConsultarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:id>VNT-2026-001</m:id></m:ConsultarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ListarVentasPorCliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve el listado', function () { pm.expect(pm.response.text()).to.include(\"<m:ListarVentasPorClienteResponse>\"); });",
+                  "pm.test('Incluye el cliente consultado', function () { pm.expect(pm.response.text()).to.include(\"<m:clienteId>CLI-1001</m:clienteId>\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:ListarVentasPorCliente xmlns:m=\"http://motored360.local/soap/ventas\"><m:clienteId>CLI-1001</m:clienteId></m:ListarVentasPorCliente></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "AnularVenta exitosa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve la venta anulada', function () { pm.expect(pm.response.text()).to.include(\"<m:AnularVentaResponse>\"); });",
+                  "pm.test('La venta queda anulada', function () { pm.expect(pm.response.text()).to.include(\"<m:estado>anulada</m:estado>\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:AnularVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:id>{{ventaSoapId}}</m:id></m:AnularVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "AnularVenta no anulable",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault VENTA_NO_ANULABLE', function () { pm.expect(pm.response.text()).to.include('<m:codigo>VENTA_NO_ANULABLE</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:AnularVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:id>VNT-2026-002</m:id></m:AnularVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Operación SOAP inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault OPERACION_NO_SOPORTADA', function () { pm.expect(pm.response.text()).to.include('<m:codigo>OPERACION_NO_SOPORTADA</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:OperacionInexistente xmlns:m=\"http://motored360.local/soap/ventas\"><m:id>1</m:id></m:OperacionInexistente></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "XML mal formado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault SOAP_XML_INVALIDO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>SOAP_XML_INVALIDO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarVenta xmlns:m=\"http://motored360.local/soap/ventas\">",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Content-Type no XML",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault SOAP_CONTENT_TYPE_INVALIDO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>SOAP_CONTENT_TYPE_INVALIDO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"operacion\":\"RegistrarVenta\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOAP sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault NO_AUTENTICADO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>NO_AUTENTICADO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:clienteId>CLI-1001</m:clienteId><m:detalles><m:item><m:motocicletaId>MOTO-002</m:motocicletaId><m:cantidad>1</m:cantidad></m:item></m:detalles></m:RegistrarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOAP con rol técnico",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault SIN_PERMISO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>SIN_PERMISO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:clienteId>CLI-1001</m:clienteId><m:detalles><m:item><m:motocicletaId>MOTO-002</m:motocicletaId><m:cantidad>1</m:cantidad></m:item></m:detalles></m:RegistrarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "SOAP · Mantenimiento",
+      "item": [
+        {
+          "name": "WSDL de mantenimiento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Entrega el contrato WSDL', function () { pm.expect(pm.response.text()).to.include(\"<definitions\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/soap/mantenimiento?wsdl"
+          }
+        },
+        {
+          "name": "AgendarCita exitosa",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve la cita agendada', function () { pm.expect(pm.response.text()).to.include(\"<m:AgendarCitaResponse>\"); });",
+                  "pm.test('La cita queda programada', function () { pm.expect(pm.response.text()).to.include(\"<m:estado>programada</m:estado>\"); });",
+                  "const texto = pm.response.text();",
+                  "const coincidencia = texto.match(/<m:AgendarCitaResponse><m:cita><m:id>([^<]+)<\\/m:id>/);",
+                  "pm.test('Devuelve el identificador de la cita', function () { pm.expect(coincidencia).to.not.be.null; });",
+                  "if (coincidencia) { pm.collectionVariables.set('citaSoapId', coincidencia[1]); }"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:AgendarCita xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:clienteId>CLI-1001</m:clienteId><m:motocicletaId>MOTO-001</m:motocicletaId><m:fechaProgramada>2026-06-01T09:00:00-05:00</m:fechaProgramada><m:observaciones>Prueba Postman</m:observaciones></m:AgendarCita></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "RegistrarServicio exitoso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve el servicio registrado', function () { pm.expect(pm.response.text()).to.include(\"<m:RegistrarServicioResponse>\"); });",
+                  "pm.test('El servicio queda finalizado', function () { pm.expect(pm.response.text()).to.include(\"<m:estado>finalizada</m:estado>\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarServicio xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:motocicletaId>MOTO-001</m:motocicletaId><m:servicio>Cambio de aceite</m:servicio><m:fecha>2026-06-01T10:00:00-05:00</m:fecha><m:citaId>{{citaSoapId}}</m:citaId></m:RegistrarServicio></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "RegistrarServicio con cita incompatible",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault CITA_INCOMPATIBLE', function () { pm.expect(pm.response.text()).to.include('<m:codigo>CITA_INCOMPATIBLE</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarServicio xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:motocicletaId>MOTO-002</m:motocicletaId><m:servicio>Cambio de aceite</m:servicio><m:fecha>2026-06-01T10:00:00-05:00</m:fecha><m:citaId>{{citaSoapId}}</m:citaId></m:RegistrarServicio></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ActualizarEstado de la cita",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve el estado actualizado', function () { pm.expect(pm.response.text()).to.include(\"<m:ActualizarEstadoResponse>\"); });",
+                  "pm.test('La cita queda en proceso', function () { pm.expect(pm.response.text()).to.include(\"<m:estado>en_proceso</m:estado>\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:ActualizarEstado xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:tipo>cita</m:tipo><m:id>{{citaSoapId}}</m:id><m:estado>en_proceso</m:estado></m:ActualizarEstado></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ConsultarHistorial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Devuelve el historial', function () { pm.expect(pm.response.text()).to.include(\"<m:ConsultarHistorialResponse>\"); });",
+                  "pm.test('Incluye el cliente consultado', function () { pm.expect(pm.response.text()).to.include(\"<m:clienteId>CLI-1001</m:clienteId>\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:ConsultarHistorial xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:clienteId>CLI-1001</m:clienteId></m:ConsultarHistorial></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "AgendarCita con cliente inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault CLIENTE_NO_ENCONTRADO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>CLIENTE_NO_ENCONTRADO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:AgendarCita xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:clienteId>CLI-9999</m:clienteId><m:motocicletaId>MOTO-001</m:motocicletaId><m:fechaProgramada>2026-06-01T09:00:00-05:00</m:fechaProgramada></m:AgendarCita></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOAP mantenimiento sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault NO_AUTENTICADO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>NO_AUTENTICADO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:AgendarCita xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:clienteId>CLI-1001</m:clienteId><m:motocicletaId>MOTO-001</m:motocicletaId><m:fechaProgramada>2026-06-01T09:00:00-05:00</m:fechaProgramada><m:observaciones>Prueba Postman</m:observaciones></m:AgendarCita></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOAP mantenimiento con rol vendedor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault SIN_PERMISO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>SIN_PERMISO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/mantenimiento",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:AgendarCita xmlns:m=\"http://motored360.local/soap/mantenimiento\"><m:clienteId>CLI-1001</m:clienteId><m:motocicletaId>MOTO-001</m:motocicletaId><m:fechaProgramada>2026-06-01T09:00:00-05:00</m:fechaProgramada><m:observaciones>Prueba Postman</m:observaciones></m:AgendarCita></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Seguridad",
+      "item": [
+        {
+          "name": "REST sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Codigo NO_AUTENTICADO', function () { pm.expect(pm.response.json().codigo).to.eql('NO_AUTENTICADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/usuarios"
+          }
+        },
+        {
+          "name": "REST con rol incorrecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Codigo SIN_PERMISO', function () { pm.expect(pm.response.json().codigo).to.eql('SIN_PERMISO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/usuarios",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "REST con token inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', function () { pm.response.to.have.status(401); });",
+                  "pm.test('Codigo NO_AUTENTICADO', function () { pm.expect(pm.response.json().codigo).to.eql('NO_AUTENTICADO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer token.invalido.falso"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/motocicletas"
+          }
+        },
+        {
+          "name": "REST con Origin ajeno",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', function () { pm.response.to.have.status(403); });",
+                  "pm.test('Codigo ORIGEN_NO_PERMITIDO', function () { pm.expect(pm.response.json().codigo).to.eql('ORIGEN_NO_PERMITIDO'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Origin",
+                "value": "https://evil.example"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Origen Ajeno\",\"identificacion\":\"2000000077\",\"correo\":\"origen.ajeno@example.com\",\"telefono\":\"3001230077\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "REST con identificación duplicada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', function () { pm.response.to.have.status(409); });",
+                  "pm.test('Codigo IDENTIFICACION_DUPLICADA', function () { pm.expect(pm.response.json().codigo).to.eql('IDENTIFICACION_DUPLICADA'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/rest/clientes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nombre\":\"Duplicado Seguridad\",\"identificacion\":\"1098765432\",\"correo\":\"duplicado.seguridad@example.com\",\"telefono\":\"3001230088\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "REST con intento de inyección SQL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('No expone todo el inventario', function () { pm.expect(pm.response.json().datos).to.have.length(0); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/rest/motocicletas?marca='%20OR%201%3D1%20--",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOAP sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault NO_AUTENTICADO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>NO_AUTENTICADO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:clienteId>CLI-1001</m:clienteId><m:detalles><m:item><m:motocicletaId>MOTO-002</m:motocicletaId><m:cantidad>1</m:cantidad></m:item></m:detalles></m:RegistrarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "SOAP con rol incorrecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault SIN_PERMISO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>SIN_PERMISO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:RegistrarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:clienteId>CLI-1001</m:clienteId><m:detalles><m:item><m:motocicletaId>MOTO-002</m:motocicletaId><m:cantidad>1</m:cantidad></m:item></m:detalles></m:RegistrarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tecnicoToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOAP con XXE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault SOAP_XML_NO_PERMITIDO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>SOAP_XML_NO_PERMITIDO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!DOCTYPE foo [<!ENTITY xxe SYSTEM \"file:///etc/passwd\">]><soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"><soap:Body><m:ConsultarVenta xmlns:m=\"http://motored360.local/soap/ventas\"><m:id>&xxe;</m:id></m:ConsultarVenta></soap:Body></soap:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "SOAP con Content-Type inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 500', function () { pm.response.to.have.status(500); });",
+                  "pm.test('Fault SOAP_CONTENT_TYPE_INVALIDO', function () { pm.expect(pm.response.text()).to.include('<m:codigo>SOAP_CONTENT_TYPE_INVALIDO</m:codigo>'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/soap/ventas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"operacion\":\"ConsultarVenta\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{vendedorToken}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

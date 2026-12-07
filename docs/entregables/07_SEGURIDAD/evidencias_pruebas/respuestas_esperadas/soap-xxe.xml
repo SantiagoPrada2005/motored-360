@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="http://motored360.local/soap/ventas">
+  <soap:Body>
+    <soap:Fault>
+      <faultcode>soap:Client</faultcode>
+      <faultstring>El mensaje SOAP contiene declaraciones XML no permitidas.</faultstring>
+      <detail>
+        <m:error>
+          <m:codigo>SOAP_XML_NO_PERMITIDO</m:codigo>
+          <m:estadoHttp>400</m:estadoHttp>
+        </m:error>
+      </detail>
+    </soap:Fault>
+  </soap:Body>
+</soap:Envelope>

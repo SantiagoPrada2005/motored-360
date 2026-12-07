@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "error": "Ya existe un cliente registrado con esa identificación.",
+  "codigo": "IDENTIFICACION_DUPLICADA"
+}

@@ -1,0 +1,10 @@
+$ vitest run
+
+ RUN  v4.1.12 /home/vey603/dev/motored-360
+
+
+ Test Files  9 passed (9)
+      Tests  93 passed (93)
+   Start at  00:50:37
+   Duration  993ms (transform 561ms, setup 0ms, import 5.14s, tests 690ms, environment 1ms)
+
