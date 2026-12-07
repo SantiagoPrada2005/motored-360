@@ -18,6 +18,7 @@ const { currentPath, usuario = null } = Astro.props;
 
 const todosLosItems: NavItem[] = [
   { label: 'Inicio', href: '/' },
+  { label: 'Exponer', href: '/exponer' },
   { label: 'Inventario', href: '/inventario', roles: ['administrador', 'vendedor', 'tecnico'] },
   { label: 'Clientes', href: '/clientes', roles: ['administrador', 'vendedor'] },
   { label: 'Ventas', href: '/ventas', roles: ['administrador', 'vendedor'] },

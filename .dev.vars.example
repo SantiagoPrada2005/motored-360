@@ -1,6 +1,8 @@
 # Variables locales de desarrollo para Wrangler / Cloudflare Workers
-# Copia este archivo como `.dev.vars` y asigna valores seguros.
+# Copia este archivo como `.dev.vars` (y `.env` si usas herramientas locales)
+# y asigna valores seguros. Nunca subas secretos reales al repositorio.
 
+APP_ENV="development"
 BETTER_AUTH_SECRET="reemplazar-por-secreto-aleatorio-de-32-caracteres"
 BETTER_AUTH_URL="http://localhost:4321"
 JWT_SECRET="reemplazar-por-secreto-jwt-de-32-caracteres"

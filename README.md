@@ -2,6 +2,8 @@
 
 Plataforma interoperable para la gestión comercial y posventa de motocicletas — Proyecto final integrador de Servicios Web (INTEP · Semestre 6).
 
+**Despliegue en producción (Cloudflare Workers):** https://motored360.innovaweb.pro/
+
 ## Stack Tecnológico (Diseñado por Santiago Prada)
 
 | Capa | Tecnología |

@@ -1,0 +1,112 @@
+---
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '@fontsource/barlow-condensed/900.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+}
+
+const {
+  title = 'Exposición Técnica · MOTORED 360',
+  description = 'Exposición completa de la arquitectura SOA y el stack tecnológico de MOTORED 360: Astro 7, React 19, Cloudflare Workers, D1, Drizzle ORM, REST, SOAP/WSDL y seguridad RBAC.',
+} = Astro.props;
+
+const secciones = [
+  { id: 'introduccion', etiqueta: '01 Visión' },
+  { id: 'pilares', etiqueta: '02 Pilares' },
+  { id: 'flujo', etiqueta: '03 Flujo SOA' },
+  { id: 'stack', etiqueta: '04 Stack' },
+  { id: 'metricas', etiqueta: '05 Números' },
+];
+---
+
+<!doctype html>
+<html lang="es" class="light" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1652f0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-dvh flex-col bg-deck-canvas font-sans text-deck-ink antialiased selection:bg-deck-pop selection:text-deck-white">
+    <a
+      href="#contenido-exposicion"
+      class="visually-hidden rounded-[var(--radius-control)] bg-deck-cobalt px-4 py-2 text-sm font-semibold text-deck-cream focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-50"
+    >
+      Saltar al contenido de la exposición
+    </a>
+
+    <header class="sticky top-0 z-30 border-b border-deck-border bg-deck-canvas/90 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a
+          href="/"
+          class="inline-flex min-h-11 items-center gap-2.5 text-deck-ink transition-opacity hover:opacity-80"
+        >
+          <span
+            class="grid size-9 place-items-center rounded-[var(--radius-control)] bg-deck-cobalt font-deck-display text-sm font-extrabold tracking-wider text-deck-cream"
+            aria-hidden="true"
+          >
+            M360
+          </span>
+          <span class="flex flex-col leading-none">
+            <span class="font-deck-display text-base font-extrabold tracking-wide uppercase">
+              MOTORED 360
+            </span>
+            <span class="font-mono text-[10px] font-medium text-deck-ink-muted">
+              EXPOSICIÓN DEL STACK
+            </span>
+          </span>
+        </a>
+
+        <nav aria-label="Secciones de la exposición" class="hidden items-center gap-1 lg:flex">
+          {
+            secciones.map((sec) => (
+              <a
+                href={`#${sec.id}`}
+                class="inline-flex min-h-11 items-center rounded-[var(--radius-control)] px-3 text-xs font-semibold tracking-wide text-deck-ink-muted transition-colors hover:bg-deck-white/70 hover:text-deck-cobalt"
+              >
+                {sec.etiqueta}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <slot name="acciones-barra" />
+          <a
+            href="/"
+            class="inline-flex min-h-11 items-center rounded-full border border-deck-border bg-deck-white px-4 text-xs font-semibold whitespace-nowrap text-deck-ink transition-transform duration-150 hover:border-deck-cobalt hover:text-deck-cobalt active:scale-[0.98]"
+          >
+            Ir a la App
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido-exposicion" class="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <slot />
+    </main>
+
+    <footer class="border-t border-deck-border bg-deck-canvas py-6">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 text-xs text-deck-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p class="font-medium text-deck-ink">
+          MOTORED 360 · Proyecto Integrador de Servicios Web (INTEP · Semestre 6)
+        </p>
+        <p class="font-mono">
+          Cloudflare Workers · Astro 7 · React 19 · D1 · Drizzle · Better Auth · Zod v4
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
