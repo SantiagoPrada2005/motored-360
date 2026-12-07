@@ -1,7 +1,5 @@
 # Diagrama de secuencia: agendar cita de mantenimiento
 
-> Verificar nombres de operacion y campos contra `src/lib/soap/mantenimiento.ts`.
-
 ```mermaid
 sequenceDiagram
   participant C as Cliente SOAP
@@ -10,9 +8,10 @@ sequenceDiagram
   participant M as services/mantenimiento
   participant D as Base de datos
   C->>E: POST AgendarCita (XML)
-  E->>E: Sesion y rol (tecnico/administrador)
+  E->>E: Sesion y rol (tecnico o administrador)
   E->>S: operacion + parametros
-  S->>M: agendarCita(datos, tecnicoId)
+  S->>S: validar con Zod (clienteId, motocicletaId, fechaProgramada ISO 8601, observaciones)
+  S->>M: agendarCita
   M->>D: INSERT cita
   D-->>M: cita
   M-->>S: cita
