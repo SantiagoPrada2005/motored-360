@@ -20,7 +20,9 @@ const motocicletas = await listarMotocicletas();
         <div class="flex flex-wrap items-center gap-2">
           <Badge variant="rest">REST · /api/rest/motocicletas</Badge>
           <Badge variant="neutral">
-            {usuario.rol === 'administrador' ? 'Lectura y escritura' : 'Solo lectura'}
+            {usuario.rol === 'administrador' || usuario.rol === 'vendedor'
+              ? 'Lectura y escritura'
+              : 'Solo lectura'}
           </Badge>
         </div>
         <h1 class="text-2xl font-semibold tracking-tight text-text-primary">

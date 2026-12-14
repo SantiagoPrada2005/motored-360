@@ -116,7 +116,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
 
 export const PUT: APIRoute = async ({ params, request, locals }) => {
   try {
-    requerirRol(locals.usuario, ['administrador']);
+    requerirRol(locals.usuario, ['administrador', 'vendedor']);
     const id = obtenerId(params);
 
     const body: unknown = await request.json().catch(() => null);
@@ -139,7 +139,7 @@ export const PUT: APIRoute = async ({ params, request, locals }) => {
 
 export const PATCH: APIRoute = async ({ params, request, locals }) => {
   try {
-    requerirRol(locals.usuario, ['administrador']);
+    requerirRol(locals.usuario, ['administrador', 'vendedor']);
     const id = obtenerId(params);
 
     const body: unknown = await request.json().catch(() => null);
@@ -162,7 +162,7 @@ export const PATCH: APIRoute = async ({ params, request, locals }) => {
 
 export const DELETE: APIRoute = async ({ params, locals }) => {
   try {
-    requerirRol(locals.usuario, ['administrador']);
+    requerirRol(locals.usuario, ['administrador', 'vendedor']);
     const id = obtenerId(params);
 
     await eliminarMotocicleta(id);

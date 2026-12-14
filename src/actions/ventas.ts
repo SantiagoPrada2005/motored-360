@@ -3,12 +3,13 @@ import { z } from 'zod';
 import { fachadaVentas } from '@/lib/integration/fabrica';
 import { lanzarActionError } from '@/lib/security/action-error';
 import { requerirRol } from '@/lib/security/rbac';
-import { listarVentasPorCliente } from '@/lib/services/ventas';
+import { listarVentas, listarVentasPorCliente } from '@/lib/services/ventas';
 
 const ROLES_VENTAS = ['administrador', 'vendedor'] as const;
 
 const registrarVentaSchema = z.object({
   clienteId: z.string().trim().min(1, { error: 'Selecciona un cliente.' }),
+  fechaCita: z.coerce.date({ error: 'Ingresa una fecha de alistamiento válida.' }).optional(),
   items: z
     .array(
       z.object({
@@ -20,6 +21,17 @@ const registrarVentaSchema = z.object({
 });
 
 export const ventas = {
+  listar: defineAction({
+    handler: async (_input, context) => {
+      try {
+        requerirRol(context.locals.usuario, ROLES_VENTAS);
+        return await listarVentas();
+      } catch (error) {
+        lanzarActionError(error);
+      }
+    },
+  }),
+
   registrar: defineAction({
     input: registrarVentaSchema,
     handler: async (input, context) => {
@@ -28,6 +40,7 @@ export const ventas = {
         return await fachadaVentas.registrarVenta({
           clienteId: input.clienteId,
           vendedorId: usuario.id,
+          fechaCita: input.fechaCita,
           items: input.items,
         });
       } catch (error) {

@@ -1,7 +1,17 @@
 import { useState, type SyntheticEvent } from 'react';
 import { actions } from 'astro:actions';
 import clsx from 'clsx';
-import { Users, Plus, Search, Pencil, Trash2, History, X, Check } from 'lucide-react';
+import {
+  Users,
+  Plus,
+  Search,
+  Pencil,
+  Trash2,
+  History,
+  X,
+  Check,
+  ShoppingCart,
+} from 'lucide-react';
 import type { ClienteSelect } from '@/db/schema';
 import type { VentaDetallada } from '@/lib/services/ventas';
 
@@ -20,6 +30,7 @@ export default function ClientesPanelIsland({ iniciales }: Props) {
   const [busqueda, setBusqueda] = useState('');
   const [mostrarForm, setMostrarForm] = useState(false);
   const [editandoId, setEditandoId] = useState<string | null>(null);
+  const [confirmarEliminarId, setConfirmarEliminarId] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
   const [mensaje, setMensaje] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
 
@@ -110,6 +121,7 @@ export default function ClientesPanelIsland({ iniciales }: Props) {
         return;
       }
       await recargar();
+      setConfirmarEliminarId(null);
       if (historialCliente?.cliente.id === id) {
         setHistorialCliente(null);
       }
@@ -290,21 +302,30 @@ export default function ClientesPanelIsland({ iniciales }: Props) {
 
       {historialCliente && (
         <div className="flex flex-col gap-3 rounded-[var(--radius-card)] border border-border-accent/50 bg-surface-card p-5">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-mono text-xs text-brand-accent">HISTORIAL DE COMPRAS</p>
               <h2 className="text-base font-semibold text-text-primary">
                 {historialCliente.cliente.nombre} · {historialCliente.cliente.identificacion}
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => setHistorialCliente(null)}
-              aria-label="Cerrar historial"
-              className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
-            >
-              <X className="size-4" aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-2">
+              <a
+                href={`/ventas?clienteId=${historialCliente.cliente.id}`}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[var(--radius-control)] border border-border-accent/50 bg-brand-accent/10 px-3 text-xs font-semibold text-brand-accent hover:bg-brand-accent/20"
+              >
+                <ShoppingCart className="size-3.5" aria-hidden="true" />
+                <span>Registrar venta</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setHistorialCliente(null)}
+                aria-label="Cerrar historial"
+                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           {historialCliente.compras.length === 0 ? (
@@ -312,22 +333,46 @@ export default function ClientesPanelIsland({ iniciales }: Props) {
               Este cliente aún no registra compras en la plataforma.
             </p>
           ) : (
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {historialCliente.compras.map((v) => (
                 <div
                   key={v.id}
-                  className="rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3 text-xs"
+                  className="flex flex-col gap-2 rounded-[var(--radius-control)] border border-border-subtle bg-surface-canvas p-3.5 text-xs"
                 >
                   <div className="flex items-center justify-between font-mono">
                     <span className="text-text-muted">{v.id.slice(0, 8)}</span>
-                    <span className="uppercase text-brand-accent">{v.estado}</span>
+                    <span
+                      className={clsx(
+                        'rounded-full border px-2 py-0.5 text-[10px] uppercase',
+                        v.estado === 'confirmada'
+                          ? 'border-status-success/40 bg-status-success/10 text-status-success'
+                          : 'border-status-danger/40 bg-status-danger/10 text-status-danger',
+                      )}
+                    >
+                      {v.estado}
+                    </span>
                   </div>
-                  <p className="mt-1 font-mono text-sm font-semibold text-text-primary">
+                  <p className="font-mono text-sm font-semibold text-text-primary">
                     {formatoCOP.format(v.total)}
                   </p>
-                  <p className="mt-0.5 text-text-secondary">
-                    {new Date(v.fecha).toLocaleDateString('es-CO')} · {v.detalles.length} ítem(s)
+                  <p className="text-text-muted">
+                    {new Date(v.fecha).toLocaleDateString('es-CO')}
                   </p>
+                  <ul className="flex flex-col gap-1 border-t border-border-subtle pt-2 text-[11px] text-text-secondary">
+                    {v.detalles.map((d) => (
+                      <li key={d.id} className="flex items-center justify-between gap-2">
+                        <span className="truncate">
+                          {d.cantidad}×{' '}
+                          {d.motocicleta
+                            ? `${d.motocicleta.marca} ${d.motocicleta.modelo}`
+                            : d.motocicletaId}
+                        </span>
+                        <span className="shrink-0 font-mono text-text-primary">
+                          {formatoCOP.format(d.subtotal)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -370,10 +415,19 @@ export default function ClientesPanelIsland({ iniciales }: Props) {
                   <td className="px-4 py-3.5 text-text-secondary">{c.direccion ?? '—'}</td>
                   <td className="px-4 py-3.5 text-right">
                     <div className="inline-flex items-center gap-1">
+                      <a
+                        href={`/ventas?clienteId=${c.id}`}
+                        aria-label={`Vender a ${c.nombre}`}
+                        title="Registrar venta"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-surface-elevated hover:text-brand-accent"
+                      >
+                        <ShoppingCart className="size-4" aria-hidden="true" />
+                      </a>
                       <button
                         type="button"
                         onClick={() => verCompras(c)}
                         aria-label={`Ver compras de ${c.nombre}`}
+                        title="Ver historial de compras"
                         className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-surface-elevated hover:text-brand-accent"
                       >
                         <History className="size-4" aria-hidden="true" />
@@ -382,19 +436,42 @@ export default function ClientesPanelIsland({ iniciales }: Props) {
                         type="button"
                         onClick={() => iniciarEdicion(c)}
                         aria-label={`Editar ${c.nombre}`}
+                        title="Editar cliente"
                         className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
                       >
                         <Pencil className="size-4" aria-hidden="true" />
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => eliminar(c.id, c.nombre)}
-                        disabled={cargando}
-                        aria-label={`Eliminar ${c.nombre}`}
-                        className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-status-danger/15 hover:text-status-danger disabled:opacity-50"
-                      >
-                        <Trash2 className="size-4" aria-hidden="true" />
-                      </button>
+                      {confirmarEliminarId === c.id ? (
+                        <div className="inline-flex items-center gap-1 pl-1">
+                          <button
+                            type="button"
+                            onClick={() => eliminar(c.id, c.nombre)}
+                            disabled={cargando}
+                            className="min-h-9 cursor-pointer rounded-[var(--radius-control)] bg-status-danger px-2.5 text-xs font-semibold text-text-inverted hover:bg-status-danger/90 disabled:opacity-50"
+                          >
+                            Eliminar
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmarEliminarId(null)}
+                            disabled={cargando}
+                            className="min-h-9 cursor-pointer rounded-[var(--radius-control)] border border-border-subtle px-2 text-xs text-text-secondary hover:text-text-primary"
+                          >
+                            No
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmarEliminarId(c.id)}
+                          disabled={cargando}
+                          aria-label={`Eliminar ${c.nombre}`}
+                          title="Eliminar cliente"
+                          className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-text-secondary hover:bg-status-danger/15 hover:text-status-danger disabled:opacity-50"
+                        >
+                          <Trash2 className="size-4" aria-hidden="true" />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

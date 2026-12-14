@@ -21,6 +21,7 @@ export const PERMISOS_POR_ROL: Record<Rol, readonly Permiso[]> = {
   administrador: PERMISOS,
   vendedor: [
     'inventario:leer',
+    'inventario:escribir',
     'clientes:leer',
     'clientes:escribir',
     'ventas:leer',

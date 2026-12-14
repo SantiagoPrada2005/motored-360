@@ -38,6 +38,7 @@ const PERMISOS_ESPERADOS: Record<Rol, readonly Permiso[]> = {
   administrador: PERMISOS,
   vendedor: [
     'inventario:leer',
+    'inventario:escribir',
     'clientes:leer',
     'clientes:escribir',
     'ventas:leer',

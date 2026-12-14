@@ -48,6 +48,8 @@ const actualizarSchema = crearSchema.partial().extend({
   id: z.string().trim().min(1, { error: 'El identificador es obligatorio.' }),
 });
 
+const ROLES_ESCRITURA_INVENTARIO = ['administrador', 'vendedor'] as const;
+
 export const inventario = {
   listar: defineAction({
     input: filtrosSchema,
@@ -65,7 +67,7 @@ export const inventario = {
     input: crearSchema,
     handler: async (input, context) => {
       try {
-        requerirRol(context.locals.usuario, ['administrador']);
+        requerirRol(context.locals.usuario, ROLES_ESCRITURA_INVENTARIO);
         return await crearMotocicleta(input);
       } catch (error) {
         lanzarActionError(error);
@@ -77,7 +79,7 @@ export const inventario = {
     input: actualizarSchema,
     handler: async ({ id, ...datos }, context) => {
       try {
-        requerirRol(context.locals.usuario, ['administrador']);
+        requerirRol(context.locals.usuario, ROLES_ESCRITURA_INVENTARIO);
         return await actualizarMotocicleta(id, datos);
       } catch (error) {
         lanzarActionError(error);
@@ -89,7 +91,7 @@ export const inventario = {
     input: z.object({ id: z.string().trim().min(1) }),
     handler: async ({ id }, context) => {
       try {
-        requerirRol(context.locals.usuario, ['administrador']);
+        requerirRol(context.locals.usuario, ROLES_ESCRITURA_INVENTARIO);
         return await eliminarMotocicleta(id);
       } catch (error) {
         lanzarActionError(error);

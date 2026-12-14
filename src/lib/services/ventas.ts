@@ -32,6 +32,10 @@ export type VentaResumen = typeof ventas.$inferSelect & {
   numeroItems: number;
 };
 
+export type VentaListadoItem = VentaResumen & {
+  clienteNombre: string;
+};
+
 interface LineaVenta {
   id: string;
   moto: MotocicletaSelect;
@@ -320,6 +324,34 @@ export async function listarVentasPorCliente(clienteId: string): Promise<VentaRe
     creadoEn: fila.creadoEn,
     actualizadoEn: fila.actualizadoEn,
     numeroItems: fila.detalles.length,
+  }));
+}
+
+export async function listarVentas(limite = 25): Promise<VentaListadoItem[]> {
+  const filas = await getDb().query.ventas.findMany({
+    orderBy: (ventas, { desc }) => [desc(ventas.fecha)],
+    limit: limite,
+    with: {
+      cliente: {
+        columns: { nombre: true },
+      },
+      detalles: {
+        columns: { id: true },
+      },
+    },
+  });
+
+  return filas.map((fila) => ({
+    id: fila.id,
+    clienteId: fila.clienteId,
+    vendedorId: fila.vendedorId,
+    fecha: fila.fecha,
+    estado: fila.estado,
+    total: fila.total,
+    creadoEn: fila.creadoEn,
+    actualizadoEn: fila.actualizadoEn,
+    numeroItems: fila.detalles.length,
+    clienteNombre: fila.cliente?.nombre ?? 'Cliente eliminado',
   }));
 }
 

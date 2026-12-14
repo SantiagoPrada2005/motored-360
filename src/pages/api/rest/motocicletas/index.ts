@@ -112,7 +112,7 @@ export const GET: APIRoute = async ({ locals, url }) => {
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    requerirRol(locals.usuario, ['administrador']);
+    requerirRol(locals.usuario, ['administrador', 'vendedor']);
 
     const body: unknown = await request.json().catch(() => null);
     const parsed = crearMotocicletaSchema.safeParse(body);
